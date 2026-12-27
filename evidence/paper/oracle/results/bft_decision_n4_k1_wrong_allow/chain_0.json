@@ -1,0 +1,13 @@
+{
+ "chain_id": "chain-1IopAb",
+ "manifest_hash": "0402c7fb58f4952635b62bf9a940f1d496485a9ad366fd5c5717ed36e034fd09",
+ "faults": {
+  "0": "wrong_allow"
+ },
+ "rejected_proposals": [
+  36,
+  8,
+  8,
+  8
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "chain_id": "chain-vU3wXV",
+ "manifest_hash": "85bfad2c69bc045d16d6bc750b185aa4781522fd1d3fa1b5faf8ce3a32bd7abe",
+ "faults": {
+  "0": "wrong_allow",
+  "1": "wrong_allow"
+ },
+ "rejected_proposals": [
+  55,
+  55,
+  53,
+  53
+ ]
+}

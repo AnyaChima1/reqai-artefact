@@ -26,4 +26,4 @@ assert len(q)==4 and {x['asset'] for x in q[:3]}=={'bus-634','regulator-reg1','l
 assert all(x['signer']=='malformed_request' and x['dispatch']=='malformed' and x['applied']==0 for x in q[:3])
 assert q[-1]['applied']==1 and q[-1]['action']=='isolate_node'
 assert len(csvrows('catalogue/isolation.csv'))==10 and len(csvrows('catalogue/reintegration.csv'))==10
-print('AR-14 evidence verified, separate from 36 archived component tests')
+print('AR-14 evidence verified, separate from 49 archived component tests')

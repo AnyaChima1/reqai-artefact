@@ -1,0 +1,16 @@
+{
+ "chain_id": "chain-tZBmBl",
+ "manifest_hash": "ad85fa6b943246df15858d5b8dfe8a5c0caa6e0f120b83813a51f1d933b7dce2",
+ "faults": {
+  "0": "wrong_deny"
+ },
+ "rejected_proposals": [
+  37,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6
+ ]
+}

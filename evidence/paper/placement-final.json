@@ -1,14 +1,14 @@
 {
  "experiment": "E16-placement",
- "commit": "c60e164c16c1ee9c6d156d047b4723815b4afc51",
+ "commit": "19b752c6c8f5d83645b100ab199340b0f38e2433",
  "provenance": {
-  "commit": "c60e164c16c1ee9c6d156d047b4723815b4afc51",
+  "commit": "19b752c6c8f5d83645b100ab199340b0f38e2433",
   "dirty": false,
   "modified": [],
   "untracked": [],
   "diff_sha256": null,
   "harness": {
-   "harness_sha256": "661631239e400c97d47a65b0f9677435d756fcfbaf93c21c2776f8a59c8d87a2",
+   "harness_sha256": "e32d1e6d73eec4d4f830b0ae7f85a56854c33523d14fbb8a91e949cde2abc70d",
    "harness_dirty": false,
    "harness_modified": [],
    "harness_untracked": [],
@@ -272,8 +272,8 @@
    "pass": true
   },
   {
-   "group": "ledger wait and read allowance",
-   "configuration": "wait 16.0 s + 4 s = threshold 20,000 ms",
+   "group": "engine, commit and read allowance",
+   "configuration": "1 + 16 + 4 s fits 21 s",
    "must_start": true,
    "started": {
     "signer": true,
@@ -284,8 +284,8 @@
    "pass": true
   },
   {
-   "group": "ledger wait and read allowance",
-   "configuration": "wait 16.001 s + 4 s > threshold 20,000 ms",
+   "group": "engine, commit and read allowance",
+   "configuration": "1 + 15.001 + 4 s exceeds 20 s",
    "must_start": false,
    "started": {
     "signer": false,
@@ -293,15 +293,15 @@
     "graph": false
    },
    "error": {
-    "signer": "reqai.verdict_timeout_s plus 4 s of validator reads is 20001 ms, above timing.ledger_min_deadline_ms 20000: a ledger-placed class could pass its deadline before it has a verdict or escalates",
-    "dispatch": "reqai.verdict_timeout_s plus 4 s of validator reads is 20001 ms, above timing.ledger_min_deadline_ms 20000: a ledger-placed class could pass its deadline before it has a verdict or escalates",
-    "graph": "reqai.verdict_timeout_s plus 4 s of validator reads is 20001 ms, above timing.ledger_min_deadline_ms 20000: a ledger-placed class could pass its deadline before it has a verdict or escalates"
+    "signer": "engine attempts plus reqai.verdict_timeout_s and validator reads require 20.001 s, above ledger_min_deadline_ms (20 s)",
+    "dispatch": "engine attempts plus reqai.verdict_timeout_s and validator reads require 20.001 s, above ledger_min_deadline_ms (20 s)",
+    "graph": "engine attempts plus reqai.verdict_timeout_s and validator reads require 20.001 s, above ledger_min_deadline_ms (20 s)"
    },
    "pass": true
   },
   {
-   "group": "ledger wait and read allowance",
-   "configuration": "wait 15 s + 4 s = threshold 19,000 ms",
+   "group": "engine, commit and read allowance",
+   "configuration": "1 + 14 + 4 s fits 19 s",
    "must_start": true,
    "started": {
     "signer": true,
@@ -312,8 +312,8 @@
    "pass": true
   },
   {
-   "group": "ledger wait and read allowance",
-   "configuration": "wait 15 s + 4 s > threshold 18,999 ms",
+   "group": "engine, commit and read allowance",
+   "configuration": "1 + 15 + 4 s exceeds 19.999 s",
    "must_start": false,
    "started": {
     "signer": false,
@@ -321,9 +321,9 @@
     "graph": false
    },
    "error": {
-    "signer": "reqai.verdict_timeout_s plus 4 s of validator reads is 19000 ms, above timing.ledger_min_deadline_ms 18999: a ledger-placed class could pass its deadline before it has a verdict or escalates",
-    "dispatch": "reqai.verdict_timeout_s plus 4 s of validator reads is 19000 ms, above timing.ledger_min_deadline_ms 18999: a ledger-placed class could pass its deadline before it has a verdict or escalates",
-    "graph": "reqai.verdict_timeout_s plus 4 s of validator reads is 19000 ms, above timing.ledger_min_deadline_ms 18999: a ledger-placed class could pass its deadline before it has a verdict or escalates"
+    "signer": "engine attempts plus reqai.verdict_timeout_s and validator reads require 20 s, above ledger_min_deadline_ms (19.999 s)",
+    "dispatch": "engine attempts plus reqai.verdict_timeout_s and validator reads require 20 s, above ledger_min_deadline_ms (19.999 s)",
+    "graph": "engine attempts plus reqai.verdict_timeout_s and validator reads require 20 s, above ledger_min_deadline_ms (19.999 s)"
    },
    "pass": true
   }

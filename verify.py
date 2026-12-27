@@ -45,11 +45,11 @@ def rq1():
     vectors = read(ROOT / "coordination/cometbft_daaisa/testdata/reqai_vectors.json")
     assert len(vectors["cases"]) == 1500
     log = (P / "local-checks.txt").read_text()
-    assert "36 passed in " in log and "'decisions': 3000, 'mismatches': 0" in log
+    assert "49 passed in " in log and "'decisions': 3000, 'mismatches': 0" in log
     audit = read(P / "readback-plant_verified.json")
-    assert len({x["decision_id"] for x in audit}) == len(audit) == 15
+    assert len({x["decision_id"] for x in audit}) == len(audit) == 16
     auth = [x for x in audit if x["policy_verdict"] in ("allow","escalate","deny")]
-    assert len(auth) == 12 and all(x[k] for x in auth for k in ("tier","placement","policy_verdict","policy_version"))
+    assert len(auth) == 11 and all(x[k] for x in auth for k in ("tier","placement","policy_verdict","policy_version"))
     sim = read(P / "cosimulation.json")
     assert len(sim["checks"]) == 6 and all(sim["checks"].values())
     links = {x["authority_decision_id"] or x["decision_id"]: x for x in auth}
@@ -62,13 +62,13 @@ def rq1():
     replay = compare(paths, P / "replay")
     assert replay["records"] == 296 and not replay["differences"]
     print("RQ1  52/58 specified, 42 verdict matches, 10 differences, 6 open. Agreed 67/67.")
-    print("     3 valid and 13 invalid configurations. Replay 296/296. Audit 12 decisions in 15 records.")
-    print("     Logs: 36 component tests, 3000 site inputs. Ledger fixture: 1500 vectors.")
+    print("     3 valid and 13 invalid configurations. Replay 296/296. Audit 11 decisions in 16 records.")
+    print("     Logs: 49 component tests, 3000 site inputs. Ledger fixture: 1500 vectors.")
 
 
 def matrix():
     cells = defaultdict(list)
-    for path in sorted(BASE.glob("e16*-oracle/*/run_*.json")):
+    for path in sorted((P / "oracle/results").glob("*/run_*.json")):
         d = read(path)
         if d.get("workload", "standard") == "standard":
             assert len(d["records"]) == 100
@@ -96,10 +96,18 @@ def matrix():
         print("RQ2 ", g, "bound: executed %d/%d allowed and 0/%d forbidden" % expected)
     for key, taps in [("single_engine_n4_k1_wrong_allow",72), ("bft_decision_n4_k0_site_wrong_allow",0)]:
         bad = Counter(x["action"] for x in cells[key] if x["executed"] and not x["authorized"])
-        assert bad == Counter({ISO:78,TAP:taps})
+        assert bad == Counter({ISO:78,TAP:taps}) + Counter()
         print("    ",key,sum(bad.values()),"/ 186 forbidden executed")
     aware = groups["within"]+groups["beyond"]+groups["site"]
-    for only, expected in [(False,(22,26,239,3042)),(True,(21,23,4,975))]:
+    misses = {c for c, rows in cells.items() if c.startswith("bft_decision") and
+              p99([r["latency_ms"] for r in rows if r["action"] == ISO]) > 16}
+    assert misses == {"bft_decision_n4_k0_site_silent", "bft_decision_n4_k0_site_slow", "bft_decision_n7_k3_slow"}
+    assert sum(r["latency_ms"] > 16 for k in misses if "_site_" in k for r in cells[k] if r["action"] == ISO) == 234
+    assert Counter(r["action"] for cell in groups["beyond"] for r in cell
+                   if r["authorized"] and not r["executed"] and r["verdict"]=="escalate"
+                   and r["reason"]=="no_ledger_quorum") == {TAP:156, RE:216}
+    assert sum(r["executed"] for r in cells["bft_decision_n7_k0_none"] if r["action"] in (TAP,RE)) == 75
+    for only, expected in [(False,(23,26,238,3042)),(True,(22,23,2,975))]:
         samples = [[r["latency_ms"] for r in cell if r["action"] == ISO and (not only or r["executed"])] for cell in aware]
         samples = [s for s in samples if s]
         stats = (sum(p99(s)<=16 for s in samples),len(samples),sum(t>16 for s in samples for t in s),sum(map(len,samples)))
@@ -112,7 +120,7 @@ def matrix():
     allowed = [r for cell in groups["ledger"] for r in cell if r["action"] == ISO and r["authorized"]]
     assert len(allowed) == 78 and all(r["latency_ms"] > 16 for r in allowed)
     t = p99([r["latency_ms"] for r in cells["bft_decision_n7_k0_none"] if r["executed"] and r["action"] in (TAP,RE)])
-    assert t == 3005.161 and 3*t < 20000
+    assert t == 2941.415 and 3*t < 20000
     print("     All ledger 78/78 permitted isolations late. AR-21 p99 %.3f ms, triple %.3f ms." % (t,3*t))
     # Each tuple gives the extrema across cells, including refusals and timeouts.
     def bounds(rows):
@@ -146,11 +154,53 @@ def dedicated():
                 runs[x["condition"],x["run"]].append(float(x["latency_ms"]))
     assert sorted(approvals.values()) == [36]*4
     assert len(runs) == 13 and all(len(v)==1000 for v in runs.values())
-    assert [p99(v) for v in runs.values() if p99(v)>16] == [24.780]
-    late = Counter("proxy" if "passthrough" in k else "idle" if "n4_k0_none_isolations_sitehost" in k else "other"
-                   for (k,_),v in runs.items() for t in v if t>16)
-    assert late == {"proxy":4,"idle":26}
-    print("Dedicated: 12/13 met p99, 30/13000 late, failed p99 24.780 ms. Missing approval: 144/144 denied.")
+    assert all(p99(v) <= 16 for v in runs.values())
+    late = Counter(k for (k,_),v in runs.items() for t in v if t>16)
+    assert late == {f"bft_decision_n{n}_k0_none_isolations_loaded_sitehost": count for n,count in [(4,6),(7,1)]}
+    print("Dedicated: 13/13 met p99, 7/13000 late, all under load. Missing approval: 144/144 denied.")
+
+
+def campaign():
+    folder = P / "oracle"
+    schedule = read(folder / "schedule.json")
+    with (folder / "runs.csv").open() as stream:
+        hashes = {x["run"]: x for x in csv.DictReader(stream)}
+    assert len(schedule) == 116 and schedule.keys() == hashes.keys()
+    assert {str(f.relative_to(folder / "results").with_suffix("")) for f in (folder / "results").glob("*/run_*.json")} == set(schedule)
+    with (P / "observations.csv").open() as stream:
+        observations = {x["decision_id"]: x for x in csv.DictReader(stream)}
+    assert len(observations) == 13144
+    ids, chains, workloads = set(), set(), Counter()
+    for key, (group, count) in schedule.items():
+        cell, run = key.split("/")
+        path = folder / "results" / (key+".json")
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == hashes[key]["sha256"]
+        doc = read(path)
+        row = hashes[key]
+        assert row["group"] == group and int(row["n"]) == count and row["chain"] == doc["chain_id"]
+        assert float(row["p99_ms"]) == p99([r["latency_ms"] for r in doc["records"]])
+        chain = read(path.with_name(run.replace("run_", "chain_")+".json"))
+        setup = read(folder / "setup" / (group+".json"))
+        assert doc["deployment"]=="oracle" and not doc["provenance"]["dirty"]
+        assert doc["commit"]==setup["commit"]=="7780786081e2782c03738731be49a7febfd91907"
+        assert doc["chain_id"]==chain["chain_id"] and doc["chain_id"] not in chains
+        assert doc["manifest_hash"]==chain["manifest_hash"]
+        chains.add(doc["chain_id"])
+        assert len(doc["records"])==count and run=="run_"+str(doc["run"])
+        workloads[doc["workload"]] += 1
+        for i,r in enumerate(doc["records"]):
+            assert r["decision_id"] not in ids and r["i"]==i
+            ids.add(r["decision_id"])
+            if doc["workload"]=="standard":
+                continue
+            x = observations.pop(r["decision_id"])
+            assert x.pop("condition")==cell and x.pop("run")==run
+            assert all(v==("" if r[k] is None else str(r[k])) for k,v in x.items())
+            if doc["workload"]=="isolations_loaded":
+                assert r["ledger_in_flight"]
+    assert not observations and len(ids)==23044
+    assert workloads == {"standard":99, "polarity":4, "isolations":9, "isolations_loaded":4}
+    print("Verified 116 Oracle runs and 23,044 foreground requests.")
 
 
 if __name__ == "__main__":
@@ -170,9 +220,10 @@ if __name__ == "__main__":
         except ValueError:
             continue
         accepted.append(threshold)
-    assert accepted == list(range(19000,30001))
-    print("Configuration sweep: 19000 through 30000 ms accepted (integer ms).")
+    assert accepted == list(range(20000,30001))
+    print("Configuration sweep: 20000 through 30000 ms accepted (integer ms).")
     rq1()
+    campaign()
     matrix()
     dedicated()
     print("PASS")

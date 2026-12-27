@@ -1,0 +1,14 @@
+{
+ "chain_id": "chain-VKAS6b",
+ "manifest_hash": "c7eeabc57e41937c3ce27787672b8b48cd3092d86353c9ccf36a82ed0dd591a0",
+ "faults": {
+  "0": "silent",
+  "1": "silent"
+ },
+ "rejected_proposals": [
+  135,
+  135,
+  0,
+  0
+ ]
+}

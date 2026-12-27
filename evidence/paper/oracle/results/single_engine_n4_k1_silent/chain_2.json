@@ -1,0 +1,11 @@
+{
+ "chain_id": "chain-F7uZ4i",
+ "manifest_hash": "4105ce7fd0c6555163bf443fec950328683f908322412e56f2d4229de8f1f243",
+ "faults": {},
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

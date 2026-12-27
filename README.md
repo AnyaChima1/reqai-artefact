@@ -14,7 +14,7 @@ python3.11 verify_threshold.py
 
 `verify.py` checks the input hashes, exercises the placement rule, recomputes every count and response time reported in the paper, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1.
 
-[`verify_threshold.py`](verify_threshold.py) checks that the site's placements stay the same across all 11,001 thresholds from 19,000 to 30,000 ms in 1 ms steps. At each threshold, it tests synthetic deadlines 1 ms below, exactly at and 1 ms above the threshold and checks that the rule rejects inconsistent placements.
+[`verify_threshold.py`](verify_threshold.py) checks that the site's placements stay the same across all 10,001 thresholds from 20,000 to 30,000 ms in 1 ms steps. At each threshold, it tests synthetic deadlines 1 ms below, exactly at and 1 ms above the threshold and checks that the rule rejects inconsistent placements.
 
 ## Contents
 
@@ -26,7 +26,7 @@ python3.11 verify_threshold.py
 | [sites/reqai-substation.toml](sites/reqai-substation.toml) | Site configuration with deadlines, threshold and timeouts |
 | [agents/](agents/), [coordination/](coordination/) | Signer, dispatch, site engine client, ledger application and tests |
 | [evidence/paper/](evidence/paper/) | Inputs for the reported results, pinned in [SHA256SUMS](evidence/paper/SHA256SUMS) |
-| [evidence/ws18/](evidence/ws18/) | Raw experiment records |
+| [evidence/ws18/](evidence/ws18/) | Archived inputs for the initial comparison and replay |
 | [figures/make_figures.py](figures/make_figures.py) | Figures 1 and 2 |
 
 ## Evidence by research question
@@ -34,14 +34,16 @@ python3.11 verify_threshold.py
 | Question | Result | Evidence |
 |---|---|---|
 | RQ1. How does each authority requirement trace to a test, and what specification defects does the trace reveal? | Of 58 cases, 52 had expectations and 42 verdicts matched. The 58 cases and nine controls match the resolved expectations. C55 led to AR-25. | [Initial comparison](evidence/ws18/r2/conformance/conformance.json), [cases](evidence/paper/cases.json), [resolved expectations](evidence/paper/expected.json), [outcomes](evidence/paper/conformance-final.json) |
-| | 36 component tests, 3,000 site inputs, 1,500 ledger vectors, three valid and 13 invalid configurations, 296 of 296 replayed outcomes. | [Test log](evidence/paper/local-checks.txt), [ledger vectors](coordination/cometbft_daaisa/testdata/reqai_vectors.json), [configuration checks](evidence/paper/placement-final.json), [replay](evidence/paper/replay/) |
-| | 12 authorization entries among 15 audit records. | [Audit readback](evidence/paper/readback-plant_verified.json), [co-simulation](evidence/paper/cosimulation.json) |
-| RQ2. Under faults, which forbidden proposals execute and which allowed proposals fail to execute? | With a site engine that allowed every proposal, dispatch executed 150 of 186 forbidden proposals under single-engine placement and 78 under deadline-aware placement. The signer denied 144 of 144 reintegration requests without approval. | 33 cloud cells with 9,900 requests under `evidence/ws18/r2/e16*-oracle`, [Table 2 groups](evidence/paper/table2.json), [approval runs](evidence/paper/observations.csv) |
-| RQ3. How often do checks on each path meet their stated deadlines? | 22 of 26 deadline-aware cells met the 16 ms isolation deadline at p99. On a dedicated host, 12 of 13 runs met it and 30 of 13,000 responses exceeded 16 ms. | Same cloud cells, [dedicated runs](evidence/paper/observations.csv) |
+| | 49 component tests, 3,000 site inputs, 1,500 ledger vectors, three valid and 13 invalid configurations, 296 of 296 replayed outcomes. | [Test log](evidence/paper/local-checks.txt), [ledger vectors](coordination/cometbft_daaisa/testdata/reqai_vectors.json), [configuration checks](evidence/paper/placement-final.json), [replay](evidence/paper/replay/) |
+| | 11 authorization entries among 16 audit records. | [Audit readback](evidence/paper/readback-plant_verified.json), [co-simulation](evidence/paper/cosimulation.json) |
+| RQ2. Under faults, which forbidden proposals execute and which allowed proposals fail to execute? | With a site engine that allowed every proposal, dispatch executed 150 of 186 forbidden proposals under single-engine placement and 78 under deadline-aware placement. The signer denied 144 of 144 reintegration requests without approval. | 33 cloud cells with 9,900 requests in the [Oracle records](evidence/paper/oracle/results/), [Table 2 groups](evidence/paper/table2.json), [approval runs](evidence/paper/observations.csv) |
+| RQ3. How often do checks on each path meet their stated deadlines? | 23 of 26 deadline-aware cells met the 16 ms isolation deadline at p99. On a dedicated host, all 13 runs met it and seven of 13,000 responses exceeded 16 ms. | Same cloud cells, [dedicated runs](evidence/paper/observations.csv) |
 
 The measured interval runs from the authorization request to the signer or dispatch response. For a sorted sample of length N, p99 is the value at zero-based index `round(0.99 * (N - 1))`. Table 2 pools the three runs of a cell. The dedicated runs are computed per run.
 
-The 33 cloud cells predate the corrections to the asset-rating check at dispatch (AR-01) and the audit records (AR-23). The dedicated runs, the four approval conditions and the replay use the corrected implementation. The replay compares verdict and execution for eight requests per condition and takes no new timings.
+The [run manifest](evidence/paper/oracle/runs.csv) indexes 116 runs on the same implementation. The 33 standard cells cover 9,900 requests. The dedicated host adds 13,000 requests and the four approval conditions add 144. The local replay compares verdict and execution for eight requests per condition. Use the records in `evidence/paper` for the paper's results.
+
+The site allows 1 s for its engine, 15 s for commitment and 2 s for each of two validator reads. The signer and dispatch share a 20 s expiry from the authorization request for ledger actions. Across 75 executed ledger actions with seven fault-free validators, p99 was 2,941.415 ms. Three times that value was 8,824.245 ms (AR-21).
 
 ## Run the implementation
 

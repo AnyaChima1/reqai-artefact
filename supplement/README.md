@@ -10,10 +10,10 @@ To rebuild the catalogue, run `python3.11 build_catalogue.py ..` from this direc
 
 ## Local tests
 
-Use Python 3.11, OPA 1.18.1 and the CometBFT 0.38.12 test binaries. From the repository root, set CHECKS to the absolute path of this directory and run `PYTHONPATH=. python3.11 "$CHECKS/ar14.py"`. The test submits a trip command to the signer and to dispatch for each of three assets. Both interfaces reject it before execution, and a valid isolation passes through the same stack. This test is separate from the 36 component tests.
+Use Python 3.11, OPA 1.18.1 and the CometBFT 0.38.12 test binaries. From the repository root, set CHECKS to the absolute path of this directory and run `PYTHONPATH=. python3.11 "$CHECKS/ar14.py"`. The test submits a trip command to the signer and to dispatch for each of three assets. Both interfaces reject it before execution, and a valid isolation passes through the same stack. This test is separate from the 49 component tests.
 
 `followup.txt` describes the local tests for AR-04, AR-09, AR-10, AR-15, AR-17 and AR-23.
 
 ## Timing
 
-For each action class and cloud cell, the three runs are pooled and the N responses sorted in ascending order. The p99 is the value at zero-based index round(0.99*(N-1)). The dedicated runs are computed per run. Denials and escalations count as responses. The 33 cloud cells predate the corrections to the dispatch rating check and the audit records. The 13 dedicated runs and four approval conditions use the corrected implementation. The 296 replayed requests compare verdict and execution and take no new timings.
+For each action class and cloud cell, the three runs are pooled and the N responses sorted in ascending order. The p99 is the value at zero-based index round(0.99*(N-1)). The dedicated runs are computed per run. Denials and escalations count as responses. The 33 cloud cells, 13 dedicated runs and four approval conditions use the same implementation. The 296 replayed requests compare verdict and execution and take no new timings.

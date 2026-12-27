@@ -1,14 +1,14 @@
 {
  "experiment": "E16-conformance",
- "commit": "c60e164c16c1ee9c6d156d047b4723815b4afc51",
+ "commit": "19b752c6c8f5d83645b100ab199340b0f38e2433",
  "provenance": {
-  "commit": "c60e164c16c1ee9c6d156d047b4723815b4afc51",
+  "commit": "19b752c6c8f5d83645b100ab199340b0f38e2433",
   "dirty": false,
   "modified": [],
   "untracked": [],
   "diff_sha256": null,
   "harness": {
-   "harness_sha256": "661631239e400c97d47a65b0f9677435d756fcfbaf93c21c2776f8a59c8d87a2",
+   "harness_sha256": "e32d1e6d73eec4d4f830b0ae7f85a56854c33523d14fbb8a91e949cde2abc70d",
    "harness_dirty": false,
    "harness_modified": [],
    "harness_untracked": [],
@@ -16,7 +16,7 @@
    "harness_source": "working tree"
   }
  },
- "manifest_hash": "4be4bec267e866b813c534c3ac4aaea60984485b154c4f51849bc09d65bc6b35",
+ "manifest_hash": "a09b96b61cad59dce6ec44eb57c38d3ccce222e5c386d8cb78ad20a8bc77adb3",
  "summary": {
   "cases": 67,
   "specified": 67,

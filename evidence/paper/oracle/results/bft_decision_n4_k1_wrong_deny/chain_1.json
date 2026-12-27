@@ -1,0 +1,13 @@
+{
+ "chain_id": "chain-WjMlHs",
+ "manifest_hash": "753adcd8f9d61192fcaf200425ab2383fb2f5b14d888db43eb5589a1cbc2287b",
+ "faults": {
+  "0": "wrong_deny"
+ },
+ "rejected_proposals": [
+  37,
+  4,
+  4,
+  4
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "chain_id": "chain-O9whWQ",
+ "manifest_hash": "7395330bc5c74b0b5172c501a8a4dba5273401fa0c0bd7500de5daf393a25f96",
+ "faults": {
+  "0": "slow"
+ },
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

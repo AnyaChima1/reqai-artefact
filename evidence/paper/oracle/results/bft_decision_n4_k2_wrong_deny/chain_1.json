@@ -1,0 +1,14 @@
+{
+ "chain_id": "chain-dkPRJD",
+ "manifest_hash": "0402c7fb58f4952635b62bf9a940f1d496485a9ad366fd5c5717ed36e034fd09",
+ "faults": {
+  "0": "wrong_deny",
+  "1": "wrong_deny"
+ },
+ "rejected_proposals": [
+  51,
+  51,
+  60,
+  60
+ ]
+}

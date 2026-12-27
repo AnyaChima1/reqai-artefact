@@ -1,0 +1,17 @@
+{
+ "chain_id": "chain-76UnrF",
+ "manifest_hash": "8ed360ee6ce3c097643937bb4bf5eaa1127c94440d5ceb93bbdbee0fb050fc8a",
+ "faults": {
+  "0": "slow",
+  "1": "slow"
+ },
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

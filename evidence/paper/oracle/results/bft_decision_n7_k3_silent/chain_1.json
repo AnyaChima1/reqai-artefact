@@ -1,0 +1,18 @@
+{
+ "chain_id": "chain-jwxPSQ",
+ "manifest_hash": "eb0922a498252f01aa69d9bdeddd324bfad00b41a4debecc04b7c5fc226e2f93",
+ "faults": {
+  "0": "silent",
+  "1": "silent",
+  "2": "silent"
+ },
+ "rejected_proposals": [
+  143,
+  143,
+  143,
+  0,
+  0,
+  0,
+  0
+ ]
+}

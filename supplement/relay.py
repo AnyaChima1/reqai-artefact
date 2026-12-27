@@ -3,7 +3,7 @@ from pathlib import Path
 src=Path(sys.argv[1]).resolve()
 sys.path[:0]=[str(src/'simulation/network_harness'),str(src)]
 import actuator_relay as ar
-sha='c60e164c16c1ee9c6d156d047b4723815b4afc51'
+sha='7780786081e2782c03738731be49a7febfd91907'
 files=['agents/core/signer.py','agents/core/dispatch.py','simulation/network_harness/actuator_relay.py']+['agents/response/'+x+'.py' for x in ('__init__','absence_monitor','actions','mechanize','response_log')]
 assert set((src/'agents/response').glob('*.py'))=={src/x for x in files[3:]}
 for f in files+['simulation/pydss_models/ieee13_cosim/DSSfiles/'+x for x in ('IEEE13Nodeckt.dss','IEEELineCodes.DSS')]:

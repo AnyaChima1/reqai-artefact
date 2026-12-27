@@ -1,0 +1,11 @@
+{
+ "chain_id": "chain-AlbBNa",
+ "manifest_hash": "be0fec38298b599f46a2eb321e7874f19cf8c34894f5ad06344dcd47cae20217",
+ "faults": {},
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

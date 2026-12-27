@@ -7,7 +7,7 @@
     "scope_or_next_check": "Distinguish signer escalation from dispatch refusal.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L10",
-      "test_dispatch_requires_declared_rating": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L337",
+      "test_dispatch_requires_declared_rating": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L341",
       "boundary": "https://github.com/AnyaChima1/reqai-artefact/blob/main/scripts/reqai/boundary_check.py",
       "guards": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L7-L11",
       "probes": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/audit-fields.csv",
@@ -47,12 +47,13 @@
       "test_strategy_decides_where_a_class_is_enforced": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L86",
       "test_verdict_wait_fits_inside_the_ledger_class_deadline": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L192",
       "startup": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/placement-final.json",
-      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
-      "config": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L199-L202",
+      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
+      "config": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L199-L205",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "grid": "https://github.com/AnyaChima1/reqai-artefact/blob/main/scripts/reqai/paired.py",
       "gridlog": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L19-L24",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
+      "threshold_sweep": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify_threshold.py",
       "placement_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L236"
     }
   },
@@ -65,7 +66,7 @@
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L18",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
-      "test_local_class_executes_without_the_ledger": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L285",
+      "test_local_class_executes_without_the_ledger": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L289",
       "repeatlog": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/ar07.csv",
       "policy": "https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
@@ -77,7 +78,7 @@
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "isolation.csv": "isolation.csv",
       "tests.log": "tests.log",
       "probes.py": "probes.py"
@@ -92,7 +93,7 @@
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L19",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
-      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L313",
+      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L317",
       "repeatlog": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/ar07.csv",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "table2": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/table2.json",
@@ -104,7 +105,7 @@
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-06": {
@@ -128,7 +129,7 @@
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-07": {
@@ -150,7 +151,7 @@
       "proposal_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87",
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-08": {
@@ -161,7 +162,7 @@
     "scope_or_next_check": "The approval lifetime and the decision budget measure different intervals.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L27",
-      "test_reqai_approval_interval": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L605",
+      "test_reqai_approval_interval": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L609",
       "approval": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_authority.py#L152",
       "dedicated": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/observations.csv",
       "verify": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py",
@@ -172,7 +173,7 @@
       "proposal_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87",
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-09": {
@@ -188,7 +189,7 @@
       "cases": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/conformance-final.json",
       "proposal_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87",
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "reintegration.csv": "reintegration.csv",
       "tests.log": "tests.log",
       "probes.py": "probes.py"
@@ -202,9 +203,9 @@
     "scope_or_next_check": "An eligible target proceeds to AR-10 to AR-12 under the 30 s tap budget.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L34",
-      "test_capability_before_approval_or_ledger": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L329",
-      "test_dispatch_reads_the_ledger_itself": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L346",
-      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "test_capability_before_approval_or_ledger": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L333",
+      "test_dispatch_reads_the_ledger_itself": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L350",
+      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "guards": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L7-L11",
       "probes": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/audit-fields.csv",
       "gridlog": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L19-L24",
@@ -223,8 +224,8 @@
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L35",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
-      "test_ledger_class_executes_on_the_committed_verdict": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L296",
-      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "test_ledger_class_executes_on_the_committed_verdict": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L300",
+      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "policy": "https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "cases": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/conformance-final.json",
@@ -235,7 +236,7 @@
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "ratings.csv": "ratings.csv",
       "tests.log": "tests.log",
       "probes.py": "probes.py"
@@ -250,7 +251,7 @@
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L36",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
-      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L313",
+      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L317",
       "policy": "https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "cases": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/conformance-final.json",
@@ -261,7 +262,7 @@
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-12": {
@@ -273,7 +274,7 @@
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L37",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
-      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L313",
+      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L317",
       "policy": "https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "cases": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/conformance-final.json",
@@ -281,7 +282,7 @@
       "proposal_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87",
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-13": {
@@ -294,9 +295,9 @@
       "statement": "../../docs/reqai-authority-requirements.md#L43",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
       "test_no_binding_addresses_protection": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L176",
-      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L313",
-      "test_dispatch_reads_the_ledger_itself": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L346",
-      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "test_advisory_and_prohibited_are_never_signed": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L317",
+      "test_dispatch_reads_the_ledger_itself": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L350",
+      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "policy": "https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "probes": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/audit-fields.csv",
@@ -337,15 +338,15 @@
     "scope_or_next_check": "Measurement covers authorisation through dispatch in the test stack. Audit replication happens separately.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L50",
-      "test_local_class_executes_without_the_ledger": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L285",
-      "test_isolation_does_not_wait_behind_a_ledger_decision": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L382",
-      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L571",
-      "time": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L101-L118",
+      "test_local_class_executes_without_the_ledger": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L289",
+      "test_isolation_does_not_wait_behind_a_ledger_decision": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L386",
+      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L575",
+      "time": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L101-L126",
       "dedicated": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/observations.csv",
       "signer": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "isolation.csv": "isolation.csv",
       "tests.log": "tests.log",
       "probes.py": "probes.py"
@@ -359,7 +360,7 @@
     "scope_or_next_check": "The boundary script provides the version lifecycle evidence. The component test covers a related change in state.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L51",
-      "test_a_verdict_does_not_outlive_a_change_of_the_node_state": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L420",
+      "test_a_verdict_does_not_outlive_a_change_of_the_node_state": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L424",
       "boundary": "https://github.com/AnyaChima1/reqai-artefact/blob/main/scripts/reqai/boundary_check.py",
       "version": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L12-L16",
       "unregistered": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L50-L51",
@@ -379,15 +380,15 @@
       "statement": "../../docs/reqai-authority-requirements.md#L52",
       "test_request_is_canonical_and_binds_every_field": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L119",
       "test_record_must_be_about_the_request": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L155",
-      "test_ledger_class_executes_on_the_committed_verdict": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L296",
-      "test_dispatch_reads_the_ledger_itself": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L346",
-      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L571",
-      "test_f_plus_one_lying_validators_cannot_authorize": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L588",
+      "test_ledger_class_executes_on_the_committed_verdict": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L300",
+      "test_dispatch_reads_the_ledger_itself": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L350",
+      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L575",
+      "test_f_plus_one_lying_validators_cannot_authorize": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L592",
       "dispatch": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/dispatch.py",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "quorum.csv": "quorum.csv",
       "tests.log": "tests.log",
       "probes.py": "probes.py"
@@ -402,13 +403,13 @@
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L53",
       "test_manifest_needs_3f_plus_1_validators": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L108",
-      "test_one_faulty_validator_is_tolerated": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L523",
-      "test_wrong_verdict_proposal_is_rejected_by_the_honest_validators": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L539",
+      "test_one_faulty_validator_is_tolerated": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L527",
+      "test_wrong_verdict_proposal_is_rejected_by_the_honest_validators": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L543",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "table2": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/table2.json",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-19": {
@@ -419,47 +420,49 @@
     "scope_or_next_check": "The tested fault patterns provide empirical evidence. They do not prove safety for arbitrary behaviour beyond the bound.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L54",
-      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L571",
-      "test_f_plus_one_lying_validators_cannot_authorize": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L588",
+      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L575",
+      "test_f_plus_one_lying_validators_cannot_authorize": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L592",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "table2": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/table2.json",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-20": {
     "checks": "L",
     "proposal_cases": "",
     "finding": "Observed miss",
-    "observations": "12/13 dedicated runs met the objective. One p99 was 24.780 ms. Across 13,000 responses, 30 exceeded 16 ms. In the standard matrix 22/26 deadline-aware cells met the objective.",
-    "scope_or_next_check": "Retain the miss. A controlled repeat with host-load measurements would investigate variability. The manuscript cannot promise the bound for every run.",
+    "observations": "All 13 dedicated runs met p99. Seven of 13,000 responses exceeded 16 ms under ledger load. The standard workload met p99 in 23/26 deadline-aware cells.",
+    "scope_or_next_check": "The silent and slow engine conditions account for 234 of the 238 late responses. A third cell missed p99 with three slow validators out of seven.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L55",
-      "time": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L101-L118",
+      "time": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L101-L126",
       "dedicated": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/observations.csv",
       "table2": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/table2.json",
       "verify": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-21": {
     "checks": "L",
     "proposal_cases": "",
     "finding": "Supported",
-    "observations": "3 × 3,005.161 ms = 9,015.483 ms. T = 20,000 ms exceeds that value and lies in the accepted interval [19,000,30,000] ms.",
-    "scope_or_next_check": "The empirical margin and the configured 15 s wait plus 4 s read allowance are separate checks. Startup does not measure p99.",
+    "observations": "3 × 2,941.415 ms = 8,824.245 ms. T = 20,000 ms exceeds that value. All 10,001 integer thresholds from 20,000 to 30,000 ms give the same placement.",
+    "scope_or_next_check": "Startup reserves 1 s for the engine, 15 s for commitment and 2 s per validator read. The empirical p99 check uses 75 executed ledger actions.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L56",
       "test_verdict_wait_fits_inside_the_ledger_class_deadline": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L192",
-      "time": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L101-L118",
-      "config": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L199-L202",
-      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315",
+      "test_engine_attempts_count_toward_threshold": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L635",
+      "time": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L101-L126",
+      "config": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L199-L205",
+      "manifest": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "startup": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/placement-final.json",
       "verify": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
+      "threshold_sweep": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify_threshold.py",
       "placement_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L236"
     }
   },
@@ -471,29 +474,31 @@
     "scope_or_next_check": "A valid reply after 16 ms may still execute before the engine timeout.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L57",
-      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L571",
+      "test_f_plus_one_silent_validators_stall_and_escalate": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L575",
+      "test_elapsed_ledger_wait": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L647",
+      "test_dispatch_refuses_expired_ledger_allow": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L679",
       "outage": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L27",
       "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "table2": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/table2.json",
       "signer": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
-      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L277-L315"
+      "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316"
     }
   },
   "AR-23": {
     "checks": "A",
     "proposal_cases": "",
     "finding": "Supported",
-    "observations": "All 12 authority decisions among 15 co-simulation records carried the four fields. In 13 separate probes, four lacked a version. Two also lacked a usable tier. Seven new readbacks confirmed four prechecks with no evaluation, two policy denials with versions and one escalation when the signer saw only two of four matching reads. The escalation retained the requested version and marked the tier unavailable.",
+    "observations": "All 11 authority decisions among 16 co-simulation records carried the four fields. In 13 separate probes, four lacked a version. Two also lacked a usable tier. Seven new readbacks confirmed four prechecks with no evaluation, two policy denials with versions and one escalation when the signer saw only two of four matching reads. The escalation retained the requested version and marked the tier unavailable.",
     "scope_or_next_check": "For a missing value inspect the stage, reason and version status. A recorded request version alone cannot establish quorum.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L58",
-      "test_audit_fields_preserve_authority_and_placement": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L614",
+      "test_audit_fields_preserve_authority_and_placement": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L618",
       "audit": "https://github.com/AnyaChima1/reqai-artefact/blob/main/scripts/reqai/audit_check.py",
       "probes": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/audit-fields.csv",
       "readback": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/readback-plant_verified.json",
-      "fields": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/reqai.py#L153-L175",
+      "fields": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/reqai.py#L161-L184",
       "auditlog": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L30-L43",
       "suite": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/local-checks.txt#L1-L2",
       "co_simulation": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_cosim.py#L112",
@@ -503,7 +508,7 @@
       "audit-provenance.log": "audit-provenance.log",
       "probes.py": "probes.py",
       "followup.txt": "followup.txt",
-      "signer_version": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py#L564-L607"
+      "signer_version": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py#L580-L625"
     }
   }
 }

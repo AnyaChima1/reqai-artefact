@@ -381,19 +381,23 @@ def fig_paths():
 
 
 def fig_latency():
-    # 99th-percentile decision latency in ms of each cell on the cloud hosts (results registry, E16 Oracle rows)
-    iso = {
-        "Deadline-aware (23 cells)": [33.85, 16.28, 11.43, 8.488, 9.871, 11.04, 11.25, 8.322, 10.51, 10.79, 12.62,
-                                      10.35, 10.46, 9.72, 11.81, 9.42, 8.345, 14.21, 9.504, 11.07, 7.595, 11.65, 10.72],
-        "Single-engine (2 cells)": [7.176, 12.79],
-        "All-ledger (2 cells)": [2967, 3110],
-    }
-    slow = {
-        "Deadline-aware (19 cells)": [2812, 2891, 3578, 7041, 5012, 5052, 6725, 2824, 3005, 4433, 7081, 5025, 6051,
-                                      5714, 6515, 5434, 8237, 6514, 2935],
-        "Single-engine (2 cells)": [8.623, 13.87],
-        "All-ledger (2 cells)": [2102, 2152],
-    }
+    # Optional execution-only plot. Table 2 includes denials and escalations.
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "evidence/paper/oracle/results"
+    names = {"bft_decision": "Deadline-aware", "single_engine": "Single-engine", "all_ledger": "All-ledger"}
+    panels = [{label: [] for label in names.values()} for _ in range(2)]
+    for cell in sorted(root.iterdir()):
+        runs = [json.loads(f.read_text()) for f in cell.glob("run_*.json")]
+        if not runs or runs[0]["workload"] != "standard":
+            continue
+        label = names[runs[0]["strategy"]]
+        for panel, actions in zip(panels, [("isolate_node",), ("set_regulator_tap", "reintegrate_node")]):
+            values = sorted(r["latency_ms"] for run in runs for r in run["records"]
+                            if r["executed"] and r["action"] in actions)
+            if values:
+                panel[label].append(values[round(.99 * (len(values)-1))])
+    iso, slow = [{f"{k} ({len(v)} cells)": v for k, v in panel.items()} for panel in panels]
     marks = {"Deadline": ("o", "#2f6db5"), "Single-e": ("s", "#d1642e"), "All-ledg": ("D", "#2a9d7c")}
     fig, axes = plt.subplots(2, 1, figsize=(W, 2.75), sharex=True)
     fig.subplots_adjust(left=0.25, right=0.985, top=0.93, bottom=0.17, hspace=0.42)

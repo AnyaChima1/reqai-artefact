@@ -1,7 +1,7 @@
-....................................                                     [100%]
-36 passed in 217.69s (0:03:37)
-..                                                                       [100%]
-2 passed, 12 deselected in 7.76s
+.................................................                        [100%]
+49 passed in 220.68s (0:03:40)
+
+Boundary and policy checks
 signer: no authority.*_uids declared in site reqai-substation; peer uid check off
 dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
 signer unlisted-test-asset isolate_node escalate undeclared_criticality False
@@ -49,36 +49,15 @@ low deny False None True prohibited None None
 {'verified': True, 'total': 3, 'on_ledger': 3, 'unexplained': []}
 unregistered signer escalate policy_version_not_accepted: unregistered_version False
 unregistered dispatch False policy_version_not_accepted unregistered_version
-signer: no authority.*_uids declared in site reqai-substation; peer uid check off
-dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
-{"cases": 67, "specified": 67, "match": 67, "differ": [], "unspecified": []}
-signer: no authority.*_uids declared in site reqai-substation; peer uid check off
-dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
-{"rule": "8/8", "startup": "16/16", "runtime": true}
-{
-  "cells": 37,
-  "records": 296,
-  "fields": [
-    "i",
-    "label",
-    "action",
-    "node",
-    "reference",
-    "reference_tier",
-    "verdict",
-    "executed"
-  ],
-  "differences": []
-}
 waiting for server to start.... done
 server started
 psql:agents/db/schema.sql:44: NOTICE:  column "policy_bundle_hash" of relation "action_log_stub" already exists, skipping
 ........................................................................ [ 42%]
 ........................................................................ [ 84%]
 ...........................                                              [100%]
-171 passed in 74.48s (0:01:14)
+171 passed in 74.96s (0:01:14)
 waiting for server to shut down.... done
 server stopped
-ok  	github.com/cometbft/cometbft/abci/example/kvstore	2.876s
-ok  	github.com/cometbft/cometbft/proxy	0.305s
-ok  	github.com/cometbft/cometbft/abci/example/kvstore	3.176s
+ok  	github.com/cometbft/cometbft/abci/example/kvstore	3.062s
+ok  	github.com/cometbft/cometbft/proxy	0.365s
+ok  	github.com/cometbft/cometbft/abci/example/kvstore	2.212s

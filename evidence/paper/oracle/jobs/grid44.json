@@ -1,0 +1,52 @@
+[
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      1,
+      "slow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "all_ledger",
+      4,
+      0,
+      "none"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "single_engine",
+      4,
+      1,
+      "silent"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      0,
+      "site_silent"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      0,
+      "site_wrong_deny"
+    ],
+    "runs": 3,
+    "decisions": 100
+  }
+]

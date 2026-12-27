@@ -1,0 +1,13 @@
+{
+ "chain_id": "chain-3kCVdh",
+ "manifest_hash": "70b130394c04a35a1ddaf29417bf593c0765948e1c6d918acda033af6451e1ac",
+ "faults": {
+  "0": "slow"
+ },
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

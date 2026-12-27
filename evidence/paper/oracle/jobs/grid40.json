@@ -1,0 +1,22 @@
+[
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      2,
+      "silent"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "single_engine",
+      4,
+      1,
+      "wrong_deny"
+    ],
+    "runs": 3,
+    "decisions": 100
+  }
+]

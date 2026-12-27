@@ -1,5 +1,3 @@
-signer: no authority.*_uids declared in site reqai-substation; peer uid check off
-dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
 {"rule": "AR-23", "case": "unlisted", "verdict": "escalate", "reason": "undeclared_criticality", "tier": "unavailable", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "local", "executed": false, "count": null, "matches": true}
 {"rule": "AR-23", "case": "unknown", "verdict": "deny", "reason": "malformed_request", "tier": "unavailable", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "none", "executed": false, "count": null, "matches": true}
 {"rule": "AR-23", "case": "unsupported", "verdict": "deny", "reason": "unsupported_asset_action", "tier": "prohibited", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "ledger", "executed": false, "count": null, "matches": true}

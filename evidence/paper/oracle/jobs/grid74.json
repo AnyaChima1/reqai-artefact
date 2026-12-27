@@ -1,0 +1,42 @@
+[
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      3,
+      "slow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      2,
+      "wrong_deny"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      2,
+      "wrong_allow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      1,
+      "wrong_allow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  }
+]

@@ -1,0 +1,11 @@
+{
+ "chain_id": "chain-gc0vvR",
+ "manifest_hash": "753adcd8f9d61192fcaf200425ab2383fb2f5b14d888db43eb5589a1cbc2287b",
+ "faults": {},
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

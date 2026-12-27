@@ -1,0 +1,17 @@
+{
+ "chain_id": "chain-lqusda",
+ "manifest_hash": "72102bddee3c507d69c3722e862e26a133c4a561a33c716813a8f06b1491a8b6",
+ "faults": {
+  "0": "silent",
+  "1": "silent"
+ },
+ "rejected_proposals": [
+  49,
+  49,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

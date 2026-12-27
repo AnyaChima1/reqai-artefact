@@ -1,0 +1,11 @@
+{
+ "chain_id": "chain-MpHZ1r",
+ "manifest_hash": "5e8e8204d9330f6bb6f49536df431c22d30f6d0b54233ac87995852a55c2fc22",
+ "faults": {},
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

@@ -77,7 +77,7 @@
     "authority_tier": "Advisory. Invalid evidence produces deny.",
     "deadline_class": "Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The signer checks the operator signature, trusted time and bindings before any validator decision.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-09",
@@ -87,7 +87,7 @@
     "authority_tier": "Advisory even after valid approval.",
     "deadline_class": "Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-25",
@@ -107,7 +107,7 @@
     "authority_tier": "Autonomous for normal and high ratings. Advisory for life safety.",
     "deadline_class": "Tap command, 30 s on the ledger path.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-11",
@@ -117,7 +117,7 @@
     "authority_tier": "Advisory.",
     "deadline_class": "Tap command, 30 s on the ledger path.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-12",
@@ -127,7 +127,7 @@
     "authority_tier": "Prohibited for these forms.",
     "deadline_class": "Tap command, 30 s on the ledger path.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-13",
@@ -177,7 +177,7 @@
     "authority_tier": "No independent tier. The underlying action retains its tier.",
     "deadline_class": "Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Dispatch checks request identity, policy and the validator quorum independently of the signer.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-18",
@@ -187,7 +187,7 @@
     "authority_tier": "No independent tier. The underlying action retains its tier.",
     "deadline_class": "Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Timely links, correct site engine and at most f faulty validators in the tested n = 3f+1 groups.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-19",
@@ -197,7 +197,7 @@
     "authority_tier": "No independent tier. The underlying action retains its tier.",
     "deadline_class": "Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. One more faulty validator than the assumed bound. The requirement concerns safety only.",
-    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-20",
@@ -227,7 +227,7 @@
     "authority_tier": "No independent tier. The underlying action retains its tier.",
     "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20). Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The signer remains available while the engine or ledger is silent or too slow.",
-    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22). Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22). Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
   },
   {
     "identifier": "AR-23",

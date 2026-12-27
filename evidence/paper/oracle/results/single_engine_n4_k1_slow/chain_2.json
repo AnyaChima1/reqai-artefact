@@ -1,0 +1,11 @@
+{
+ "chain_id": "chain-UKPxLs",
+ "manifest_hash": "0c33ba4af186751f92cb4b42bc1fc9a843cd572579eca63dbd5266934d16b0a0",
+ "faults": {},
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

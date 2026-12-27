@@ -54,8 +54,10 @@ natively, `coordination/cometbft_daaisa/build.sh`).
    `reqai.verdict_timeout_s` (15 s; 4 s until `reqai-core-r1`) for the
    committed record. Without one the proposal escalates with reason
    `no_ledger_quorum`. The wait covers the rounds f faulty proposers can
-   spoil at the default consensus timeouts; with 4 s for the validator
-   reads it must fit inside `timing.ledger_min_deadline_ms`
+   spoil at the default consensus timeouts. The site reserves 1 s for its
+   engine, 15 s for commitment and 2 s for each of two validator reads.
+   The signer and dispatch share an expiry from the authorization request
+   set by `timing.ledger_min_deadline_ms`
    (`reqai.check_manifest`). The signer gives up the node's lock for the
    wait, so an isolation of the same node (the local path, Invariant 1) is
    not queued behind it; a verdict that arrives after the node's guard

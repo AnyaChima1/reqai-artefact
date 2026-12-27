@@ -6,7 +6,7 @@ O denotes site operating and audit rules, R asset ratings, D the IETF draft, M1 
 
 A tier describes authority. A verdict answers one proposal. A guard may deny an advisory request. Component requirements inherit the action tier where relevant. Check codes reproduce Table 1. The links include supplementary evidence. A blank proposal list means the 67-case suite does not label a case with this identifier. C38 and C41 each trace to two rules.
 
-Supported means the cited checks support the stated scope. A fault conflict describes an observed failure under injection. A coverage gap or partial evidence identifies an untested branch or a narrower test. A scope check calls for wording or applicability review. AR-20 records an observed miss.
+Supported means the cited checks support the stated scope. A fault conflict describes an observed failure under injection. A coverage gap or partial evidence identifies an untested branch or a narrower test. A scope check calls for wording or applicability review. AR-20 distinguishes the standard cells that missed p99 from the dedicated runs that met it.
 
 Open index.html offline. GitHub links point to the source snapshot. records.json contains eight fields per record. traces.json and references.csv map identifiers to tests and evidence. catalogue.csv combines both.
 

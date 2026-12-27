@@ -1,0 +1,18 @@
+{
+ "chain_id": "chain-ANUsvG",
+ "manifest_hash": "1433fdc4c1f416b27eef32389b0b64e04c9d760b4b2846c824bca923d125cb2b",
+ "faults": {
+  "0": "slow",
+  "1": "slow",
+  "2": "slow"
+ },
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

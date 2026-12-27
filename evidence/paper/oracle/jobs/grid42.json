@@ -1,0 +1,32 @@
+[
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      2,
+      "wrong_allow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      1,
+      "silent"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      4,
+      0,
+      "none"
+    ],
+    "runs": 3,
+    "decisions": 100
+  }
+]

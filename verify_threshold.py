@@ -16,7 +16,7 @@ def main():
     spec = manifest.raw["reqai"]["actions"][tap]
     original = spec.copy()
     actions = ("isolate_node", tap, "reintegrate_node")
-    thresholds = range(19_000, 30_001)
+    thresholds = range(20_000, 30_001)
     matches = rejected = 0
 
     for threshold in thresholds:
@@ -41,7 +41,7 @@ def main():
                     assert declared == result == expected, case
                     matches += 1
 
-    assert (matches, rejected) == (33_003, 66_006)
+    assert (matches, rejected) == (30_003, 60_006)
     print(f"PASS: site placements unchanged across {len(thresholds)} thresholds, "
           f"{matches} boundary matches, {rejected} mismatches rejected")
 

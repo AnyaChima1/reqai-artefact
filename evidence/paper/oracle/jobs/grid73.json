@@ -1,0 +1,42 @@
+[
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      2,
+      "slow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "all_ledger",
+      7,
+      0,
+      "none"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      1,
+      "slow"
+    ],
+    "runs": 3,
+    "decisions": 100
+  },
+  {
+    "cell": [
+      "bft_decision",
+      7,
+      1,
+      "silent"
+    ],
+    "runs": 3,
+    "decisions": 100
+  }
+]

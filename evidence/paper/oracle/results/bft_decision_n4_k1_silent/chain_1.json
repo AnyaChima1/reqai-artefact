@@ -1,0 +1,13 @@
+{
+ "chain_id": "chain-bsgh1o",
+ "manifest_hash": "85bfad2c69bc045d16d6bc750b185aa4781522fd1d3fa1b5faf8ce3a32bd7abe",
+ "faults": {
+  "0": "silent"
+ },
+ "rejected_proposals": [
+  49,
+  0,
+  0,
+  0
+ ]
+}
