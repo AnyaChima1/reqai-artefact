@@ -4,14 +4,17 @@ Replication package for the paper. It contains the policy, the site configuratio
 
 ## Check the results
 
-Run both commands at the repository root with Python 3.11. They use the standard library, read the recorded measurements and need no cloud credentials.
+Run all three commands from the repository root with Python 3.11. They use the standard library and need no cloud credentials.
 
 ```sh
 python3.11 verify.py
 python3.11 supplement/verify_supplement.py
+python3.11 verify_threshold.py
 ```
 
 `verify.py` checks the input hashes, exercises the placement rule, recomputes every count and response time reported in the paper, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1.
+
+[`verify_threshold.py`](verify_threshold.py) checks that the site's placements stay the same across all 11,001 thresholds from 19,000 to 30,000 ms in 1 ms steps. At each threshold, it tests synthetic deadlines 1 ms below, exactly at and 1 ms above the threshold and checks that the rule rejects inconsistent placements.
 
 ## Contents
 
