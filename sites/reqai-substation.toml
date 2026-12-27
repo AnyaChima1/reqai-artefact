@@ -198,7 +198,9 @@ restored_tolerance_kw = 1.0
 [timing]
 decision_budget_ms = 16.0
 # WS18, AR-21: a class with a deadline at or above this is enforced on the ledger
-# path. At least reqai.verdict_timeout_s plus the validator reads (reqai.check_manifest)
+# path. Allow 1 s for the engine, 15 s for commitment and 2 s each for
+# request verification and the dispatch read. The signer and dispatch
+# share a monotonic expiry measured from the authorization request.
 ledger_min_deadline_ms = 20000.0
 transfer_class_ms = 3.0
 
@@ -295,10 +297,9 @@ fault_tolerance_f = 1
 # escalates (AR-18, AR-19). It has to cover the rounds f faulty proposers
 # can spoil before a correct one proposes (CometBFT timeout_propose 3 s,
 # +0.5 s per round) and the blocks around them: at f = 2 about 6.5 s of
-# round changes plus two block intervals. With the 4 s allowed for the
-# validator reads it must stay within timing.ledger_min_deadline_ms
-# (reqai.check_manifest), so a class placed on the ledger has a verdict or
-# an escalation before its deadline.
+# round changes plus two block intervals. Together with engine attempts and
+# 4 s for verification, this must fit timing.ledger_min_deadline_ms.
+# Timeouts prevent execution. These allowances do not bound OS delays.
 verdict_timeout_s = 15.0
 # every action class an agent may name; anything else is refused (AR-02)
 [reqai.actions.isolate_node]

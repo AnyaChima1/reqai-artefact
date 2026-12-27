@@ -214,14 +214,14 @@ CONFIGS = [
      lambda t: t.replace("[reqai.actions.isolate_node]",
                          '[reqai.actions.open_breaker]\ndeadline_ms = 16.0\nplacement = "local"\n'
                          "[reqai.actions.isolate_node]"), False),
-    ("ledger wait and read allowance", "wait 16.0 s + 4 s = threshold 20,000 ms",
-     lambda t: set_value(t, "verdict_timeout_s", 16.0), True),
-    ("ledger wait and read allowance", "wait 16.001 s + 4 s > threshold 20,000 ms",
-     lambda t: set_value(t, "verdict_timeout_s", 16.001), False),
-    ("ledger wait and read allowance", "wait 15 s + 4 s = threshold 19,000 ms",
-     lambda t: set_value(t, "ledger_min_deadline_ms", 19000.0), True),
-    ("ledger wait and read allowance", "wait 15 s + 4 s > threshold 18,999 ms",
-     lambda t: set_value(t, "ledger_min_deadline_ms", 18999.0), False),
+    ("engine, commit and read allowance", "1 + 16 + 4 s fits 21 s",
+     lambda t: set_value(set_value(t, "verdict_timeout_s", 16.0), "ledger_min_deadline_ms", 21000.0), True),
+    ("engine, commit and read allowance", "1 + 15.001 + 4 s exceeds 20 s",
+     lambda t: set_value(t, "verdict_timeout_s", 15.001), False),
+    ("engine, commit and read allowance", "1 + 14 + 4 s fits 19 s",
+     lambda t: set_value(set_value(t, "verdict_timeout_s", 14.0), "ledger_min_deadline_ms", 19000.0), True),
+    ("engine, commit and read allowance", "1 + 15 + 4 s exceeds 19.999 s",
+     lambda t: set_value(t, "ledger_min_deadline_ms", 19999.0), False),
 ]
 
 

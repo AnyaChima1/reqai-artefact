@@ -373,6 +373,9 @@ def outage(site) -> dict:
     os.environ["DAAISA_OPA_ENDPOINTS"] = "http://127.0.0.1:9,http://127.0.0.1:10"
     try:
         dead = load_manifest(site.path)
+        if isinstance(dead.get("reqai"), dict):
+            # Split the site engine allowance across the two outage replicas.
+            dead.raw["governance"]["per_attempt_timeout_s"] = float(site.get("governance.per_attempt_timeout_s", 1.0)) / 2
         with local_authority(dead, mode="thread") as h:
             verdicts = []
             for i in range(50):

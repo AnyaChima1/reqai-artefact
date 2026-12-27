@@ -297,8 +297,14 @@ class Signer:
         if op != "authorize":
             return {"decision": {"verdict": "deny", "reason": "unknown_op"}, "envelope": None, "signature": None}
         node_id = str(req.get("node_id"))
+        # Unix-socket peers share the host monotonic clock. A client can
+        # shorten the wait but cannot move the start past receipt.
+        received = time.monotonic_ns()
+        start = req.get("request_start_ns", received)
+        if type(start) is not int or start < 0 or start > received:
+            start = received
         with self._node_lock(node_id):
-            return self._authorize(req, node_id)
+            return self._authorize(req, node_id, start)
 
     # guard fields an envelope moves, by name
     def _guard_maps(self) -> dict[str, dict]:
@@ -349,11 +355,14 @@ class Signer:
                 del self.outcomes[:-1000]
         return {"ok": True, "settled": rec is not None, "restored": outcome["restored"]}
 
-    def _authorize(self, req: dict, node_id: str) -> dict:
+    def _authorize(self, req: dict, node_id: str, start_ns: int) -> dict:
         action = req.get("action")
         decision_id = req.get("decision_id")
         if action not in self.actions or not decision_id:
             return self._refuse(node_id, action, "malformed_request")
+        expiry_ns = None
+        if self.reqai and reqai.enforcement(self.manifest, action) == "ledger":
+            expiry_ns = start_ns + int(reqai.ledger_budget_s(self.manifest) * 1e9)
         if self.reqai and not reqai.supports_action(self.manifest, node_id, action):
             return self._refuse(node_id, action, "unsupported_asset_action")
         problem = self._identity_problem(req, action)
@@ -496,7 +505,10 @@ class Signer:
                 decision["reason"] = "policy_version_missing"
             if self.reqai:
                 verdict, policy_version = self._reqai_enforce(req, node_id, action, confidence, decision,
-                                                              verdict, policy_version, d)
+                                                              verdict, policy_version, d, expiry_ns)
+                if expiry_ns is not None and time.monotonic_ns() >= expiry_ns:
+                    decision["verdict"] = verdict = "escalate"
+                    decision["reason"] = "authorization_timeout"
 
         if regressed:
             decision["plant_time_regression"] = True
@@ -511,6 +523,8 @@ class Signer:
         if self.reqai:
             extra = {"placement": reqai.enforcement(self.manifest, action),
                      "command": reqai.normalize_command(action, req.get("command"))}
+            if expiry_ns is not None:
+                extra["authorization_expiry_ns"] = expiry_ns
         envelope = authority.build_envelope(
             decision_id=decision_id, node_id=node_id, action=action, verdict=verdict,
             policy_version=policy_version, manifest_hash=self.manifest.manifest_hash,
@@ -546,7 +560,7 @@ class Signer:
         return {"decision": decision, "envelope": envelope, "signature": signature}
 
     def _reqai_enforce(self, req: dict, node_id: str, action: str, confidence: float, decision: dict,
-                       verdict: str, policy_version, d) -> tuple[str, str | None]:
+                       verdict: str, policy_version, d, expiry_ns) -> tuple[str, str | None]:
         """WS18 placement (AR-15 to AR-19). A class enforced locally keeps
         the local engine's verdict. A class enforced on the ledger takes the
         verdict the ledger application committed for this request, whatever
@@ -587,7 +601,7 @@ class Signer:
             q = decisions.decide(self.manifest, self._reqai_writer, decision_id=str(req.get("decision_id")),
                                  node_id=node_id, action=action, command=req.get("command"),
                                  threat_confidence=confidence, policy_version=policy_version,
-                                 timeout_s=self.reqai_timeout_s)
+                                 timeout_s=self.reqai_timeout_s, expiry_ns=expiry_ns)
         except (OSError, ValueError, RuntimeError) as e:
             q = None
             unavailable = type(e).__name__

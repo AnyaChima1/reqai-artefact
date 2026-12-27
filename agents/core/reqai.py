@@ -36,9 +36,14 @@ PLACEMENTS = ("local", "ledger", "none")
 TIERS = ("autonomous", "advisory", "prohibited")
 DECLARED_TIERS = ("normal", "high", "life_safety")
 STRATEGIES = ("bft_decision", "single_engine", "all_ledger")
-# beyond reqai.verdict_timeout_s: the signer's last validator read and
-# dispatch's own read of the record (decisions.READ_TIMEOUT_S each)
-LEDGER_READ_ALLOWANCE_S = 4.0
+# After the commit wait, the signer verifies the request and dispatch
+# independently verifies the decision. Both share the original expiry.
+READ_TIMEOUT_S = 2.0
+LEDGER_READ_ALLOWANCE_S = 2 * READ_TIMEOUT_S
+
+
+def ledger_budget_s(manifest) -> float:
+    return float(manifest.get("timing.ledger_min_deadline_ms", 5000.0)) / 1000.0
 
 # AR-10 to AR-12: the regulator's own MinTap and MaxTap defaults
 # (simulation/network_harness/reg_tap_attack.py SAFE_MIN_TAP, SAFE_MAX_TAP)
@@ -80,6 +85,8 @@ def placement(manifest, action: str) -> str:
     declared = spec.get("placement")
     deadline = float(spec.get("deadline_ms", 0.0))
     threshold = float(manifest.get("timing.ledger_min_deadline_ms", 5000.0))
+    if not math.isfinite(deadline) or deadline < 0:
+        raise ValueError(f"invalid deadline_ms for {action}")
     derived = "none" if deadline <= 0 else ("ledger" if deadline >= threshold else "local")
     if declared != derived:
         raise ValueError(f"reqai.actions.{action}: placement {declared!r} does not follow from "
@@ -120,16 +127,17 @@ def check_manifest(manifest) -> None:
         raise ValueError("reqai.fault_tolerance_f must be >= 0")
     if strategy(manifest) != "single_engine" and n < 3 * f + 1:
         raise ValueError(f"reqai.validators_rpc names {n} validators; fault_tolerance_f = {f} needs {3 * f + 1}")
-    # AR-19, AR-21: a ledger-placed class has its verdict or its escalation
-    # before its deadline. Every such class has a deadline of at least
-    # ledger_min_deadline_ms, so the signer's wait plus the validator reads
-    # must fit inside that.
-    wait_ms = (float(manifest.get("reqai.verdict_timeout_s", 4.0)) + LEDGER_READ_ALLOWANCE_S) * 1000.0
-    threshold = float(manifest.get("timing.ledger_min_deadline_ms", 5000.0))
-    if wait_ms > threshold:
-        raise ValueError(f"reqai.verdict_timeout_s plus {LEDGER_READ_ALLOWANCE_S:.0f} s of validator reads is "
-                         f"{wait_ms:.0f} ms, above timing.ledger_min_deadline_ms {threshold:.0f}: a ledger-placed "
-                         f"class could pass its deadline before it has a verdict or escalates")
+    # Reserve one attempt per engine endpoint before the ledger call.
+    # This is an admission rule, not a worst-case latency guarantee.
+    engine = float(manifest.get("governance.per_attempt_timeout_s", 1.0))
+    wait = float(manifest.get("reqai.verdict_timeout_s", 4.0))
+    budget = ledger_budget_s(manifest)
+    if not all(math.isfinite(x) and x > 0 for x in (engine, wait, budget)):
+        raise ValueError("engine, ledger and threshold times must be finite and positive")
+    required = max(1, len(manifest.governance_endpoints)) * engine + wait + LEDGER_READ_ALLOWANCE_S
+    if budget < required:
+        raise ValueError(f"engine attempts plus reqai.verdict_timeout_s and validator reads "
+                         f"require {required:g} s, above ledger_min_deadline_ms ({budget:g} s)")
 
 
 def strategy(manifest) -> str:

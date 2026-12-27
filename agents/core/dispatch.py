@@ -556,7 +556,15 @@ class DispatchCore:
             return None
         decision_id = str(envelope.get("decision_id"))
         try:
-            q = decisions.read_committed(self.manifest, decision_id)
+            expiry = envelope.get("authorization_expiry_ns")
+            now_ns = time.monotonic_ns()
+            if type(expiry) is not int or expiry <= now_ns:
+                return "authorization_timeout", None
+            left = (expiry - now_ns) / 1e9
+            q = decisions.read_committed(self.manifest, decision_id,
+                                         timeout_s=min(decisions.READ_TIMEOUT_S, left))
+            if time.monotonic_ns() >= expiry:
+                return "authorization_timeout", None
         except Exception as e:
             return "ledger_quorum_unavailable", f"{type(e).__name__}: {e}"
         rec = q["record"] or {}
@@ -604,6 +612,15 @@ class DispatchCore:
 
     def _execute(self, envelope: dict, signature: str, precheck=None) -> dict:
         """The binding call and its outcome."""
+        if self.reqai and envelope.get("placement") == "ledger":
+            expiry = envelope["authorization_expiry_ns"]
+            if time.monotonic_ns() >= expiry:
+                # The cycle was already spent before waiting for the target.
+                self._report(envelope, signature, False, "authorization_timeout")
+                return self._reject("authorization_timeout", envelope)
+            if precheck is not None:
+                original = precheck
+                precheck = lambda: time.monotonic_ns() < expiry and original()
         try:
             if precheck is not None:
                 result = self.binding.apply(envelope["node_id"], envelope["action"], envelope, precheck=precheck)

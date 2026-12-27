@@ -195,7 +195,8 @@ def test_verdict_wait_fits_inside_the_ledger_class_deadline(tmp_path):
     can have; a manifest where it does not is refused."""
     m = load_manifest("reqai-substation")
     reqai.check_manifest(m)
-    wait_s = float(m.get("reqai.verdict_timeout_s")) + reqai.LEDGER_READ_ALLOWANCE_S
+    wait_s = (float(m.get("governance.per_attempt_timeout_s")) * len(m.governance_endpoints)
+              + float(m.get("reqai.verdict_timeout_s")) + reqai.LEDGER_READ_ALLOWANCE_S)
     for a in reqai.actions(m):
         if reqai.placement(m, a) == "ledger":
             assert wait_s * 1000.0 <= float(m.get(f"reqai.actions.{a}")["deadline_ms"]), a
@@ -211,7 +212,8 @@ def test_verdict_wait_fits_inside_the_ledger_class_deadline(tmp_path):
     with pytest.raises(ValueError, match="verdict_timeout_s"):
         reqai.check_manifest(variant("low", lambda t: t.replace("ledger_min_deadline_ms = 20000.0",
                                                                 "ledger_min_deadline_ms = 5000.0")))
-    reqai.check_manifest(variant("edge", lambda t: t.replace("verdict_timeout_s = 15.0", "verdict_timeout_s = 16.0")))
+    reqai.check_manifest(variant("edge", lambda t: t.replace("verdict_timeout_s = 15.0", "verdict_timeout_s = 14.0")
+                                 .replace("ledger_min_deadline_ms = 20000.0", "ledger_min_deadline_ms = 19000.0")))
 
 
 needs_stack = pytest.mark.skipif(bool(reqai_stack.missing()),
@@ -247,6 +249,8 @@ class Site:
             policy_version=compute_policy_version(REQAI_POLICY.read_text()), manifest_hash=self.m.manifest_hash,
             approval_id=None, plant_time_s=1.0,
             extra={"placement": reqai.enforcement(self.m, action), "command": reqai.normalize_command(action, command)})
+        if env["placement"] == "ledger":
+            env["authorization_expiry_ns"] = time.monotonic_ns() + 20_000_000_000
         env.update(over)
         return env, authority.sign(self.h.signer.private_key, env)
 
@@ -624,3 +628,58 @@ def test_audit_fields_preserve_authority_and_placement():
     assert audit("set_regulator_tap", tier="autonomous", quorum={"ok": False})["tier"] == "unavailable"
     assert audit("reintegrate_node", tier="autonomous", quorum={"ok": True, "tier": "advisory"})["tier"] == "advisory"
     assert reqai.audit_fields(load_manifest("replay"), "isolate_node", {}) == {}
+
+
+@pytest.mark.parametrize("threshold", [19000, 19999, 20000, 21000])
+@pytest.mark.parametrize("replicas", [1, 2])
+def test_engine_attempts_count_toward_threshold(monkeypatch, threshold, replicas):
+    monkeypatch.setenv("DAAISA_OPA_ENDPOINTS", ",".join(f"http://127.0.0.1:{8181+i}" for i in range(replicas)))
+    m = load_manifest("reqai-substation")
+    m.raw["timing"]["ledger_min_deadline_ms"] = threshold
+    if threshold < 19000 + 1000 * replicas:
+        with pytest.raises(ValueError, match="engine attempts"):
+            reqai.check_manifest(m)
+    else:
+        reqai.check_manifest(m)
+
+
+@pytest.mark.parametrize("stage", ["expired", "submit", "verdict", "request"])
+def test_elapsed_ledger_wait(monkeypatch, stage):
+    from types import SimpleNamespace
+    now = [0]
+    monkeypatch.setattr(decisions, "time", SimpleNamespace(monotonic_ns=lambda: now[0]))
+
+    def submit(*args):
+        assert stage != "expired"
+        if stage == "submit":
+            now[0] = 15_000_000_000
+        return {"accepted": True}
+
+    def read(*args, **kwargs):
+        assert stage in ("verdict", "request")
+        now[0] = 15_000_000_000 if stage == "verdict" else 14_500_000_000
+        return {"ok": True, "count": 2, "record": {"verdict": "allow"}}
+
+    def check_request(*args, timeout_s):
+        assert stage == "request" and timeout_s == 0.5
+        now[0] += 500_000_000
+
+    monkeypatch.setattr(decisions, "submit", submit)
+    monkeypatch.setattr(decisions, "read_committed", read)
+    monkeypatch.setattr(decisions, "record_problem", lambda *a, **k: None)
+    monkeypatch.setattr(decisions, "request_problem", check_request)
+    result = decisions.decide(load_manifest("reqai-substation"), None, decision_id="d",
+                              node_id=REG, action="set_regulator_tap", command=RELEASE,
+                              threat_confidence=.99, policy_version="v", timeout_s=15,
+                              expiry_ns=0 if stage == "expired" else 15_000_000_000)
+    assert result["timed_out"] and not result["ok"] and result["verdict"] is None
+
+
+@needs_stack
+def test_dispatch_refuses_expired_ledger_allow():
+    with _site(n=4) as s:
+        before = len(s.applied())
+        for expiry in (None, time.monotonic_ns() - 1):
+            env, sig = s.forged("set_regulator_tap", REG, RELEASE, authorization_expiry_ns=expiry)
+            assert s.dispatch(env, sig)["reason"] == "authorization_timeout"
+        assert len(s.applied()) == before

@@ -344,6 +344,7 @@ def authorize(signer_socket: str, *, decision_id: str, node_id: str, action: str
     authority.client_timeout_s."""
     timeout_s = client_timeout_s() if timeout_s is None else timeout_s
     req = {"op": "authorize", "decision_id": decision_id, "node_id": node_id, "action": action,
+           "request_start_ns": time.monotonic_ns(),
            "threat_confidence": float(threat_confidence), "detector_id": detector_id,
            "model_hash": model_hash, "calibration_hash": calibration_hash,
            "plant_time_s": plant_time_s, "approval_id": approval_id, "incident_id": incident_id,

@@ -36,7 +36,7 @@ import time
 
 from agents.core import ledger, reqai
 
-READ_TIMEOUT_S = 2.0
+READ_TIMEOUT_S = reqai.READ_TIMEOUT_S
 POLL_S = 0.05
 
 
@@ -105,15 +105,20 @@ def read_committed(manifest, decision_id: str, *, timeout_s: float = READ_TIMEOU
     chain = _pinned_chain(manifest)
     key = key or record_key(manifest, decision_id)
 
+    end = time.monotonic() + timeout_s
+
     def one(ep):
         network, node = ledger.node_identity(ep, timeout_s)
         if network != chain:
             raise RuntimeError(f"serves chain {network!r}")
-        return node, ledger.query_raw(ep, key, timeout_s)
+        left = end - time.monotonic()
+        if left <= 0:
+            raise TimeoutError("validator read expired")
+        return node, ledger.query_raw(ep, key, left)
 
     groups: dict[str, set[str]] = {}
     seen, errors, absent = set(), [], 0
-    for ep, got in _each(eps, one, timeout_s + 0.5):
+    for ep, got in _each(eps, one, timeout_s):
         if isinstance(got, Exception):
             errors.append(f"{ep}: {type(got).__name__}: {got}")
             continue
@@ -186,7 +191,7 @@ def submit(manifest, raw_request: str, decision_id: str, writer: ledger.LedgerWr
             raise
 
     refusal, taken = None, 0
-    for _, got in _each(eps, one, timeout_s + 0.5):
+    for _, got in _each(eps, one, timeout_s):
         if isinstance(got, Exception):
             continue
         if int(got.get("code", 0)) == 0:
@@ -204,7 +209,7 @@ def submit(manifest, raw_request: str, decision_id: str, writer: ledger.LedgerWr
 
 
 def decide(manifest, writer: ledger.LedgerWriter, *, decision_id: str, node_id: str, action: str, command,
-           threat_confidence: float, policy_version: str, timeout_s: float) -> dict:
+           threat_confidence: float, policy_version: str, timeout_s: float, expiry_ns: int | None = None) -> dict:
     """The signer's side. {"ok", "verdict", "tier", "policy_version",
     "reason", "count", "latency_s", "timed_out", "code"}; ok only with a
     committed record for exactly this request. Without one the caller
@@ -212,20 +217,41 @@ def decide(manifest, writer: ledger.LedgerWriter, *, decision_id: str, node_id: 
     reached no agreement before timeout_s, or returned a record that is not
     this request's. A verdict counts only when the request the validators
     hold under the decision id is the one built here (request_problem)."""
-    t0 = time.perf_counter()
-    deadline = t0 + timeout_s
+    t0 = time.monotonic_ns()
+    deadline = t0 + int(timeout_s * 1e9)
+    if expiry_ns is not None:
+        deadline = min(deadline, expiry_ns)
+
+    def remaining(end):
+        return (end - time.monotonic_ns()) / 1e9
+
     raw = reqai.ledger_request(site=site_of(manifest), decision_id=decision_id, node_id=node_id, action=action,
                                command=command, manifest_hash=manifest.manifest_hash,
                                policy_version=policy_version, threat_confidence=threat_confidence)
     out = {"ok": False, "verdict": None, "tier": None, "policy_version": None, "reason": None, "count": 0,
            "timed_out": False, "code": None}
-    sent = submit(manifest, raw, decision_id, writer, min(READ_TIMEOUT_S, timeout_s))
+    def expired():
+        out.update(ok=False, timed_out=True, reason="no_committed_verdict",
+                   latency_s=(time.monotonic_ns() - t0) / 1e9)
+        return out
+
+    left = remaining(deadline)
+    if left <= 0:
+        return expired()
+    sent = submit(manifest, raw, decision_id, writer, min(READ_TIMEOUT_S, left))
+    if remaining(deadline) <= 0:
+        return expired()
     if not sent["accepted"]:
         out["reason"] = "request_refused" if sent["code"] else "ledger_unreachable"
         out["code"], out["log"] = sent["code"], sent["log"]
     else:
         while True:
-            r = read_committed(manifest, decision_id, timeout_s=max(0.1, min(READ_TIMEOUT_S, deadline - time.perf_counter())))
+            left = remaining(deadline)
+            if left <= 0:
+                return expired()
+            r = read_committed(manifest, decision_id, timeout_s=min(READ_TIMEOUT_S, left))
+            if remaining(deadline) <= 0:
+                return expired()
             out["count"] = r["count"]
             if r["ok"]:
                 rec = r["record"]
@@ -233,16 +259,26 @@ def decide(manifest, writer: ledger.LedgerWriter, *, decision_id: str, node_id: 
                                          command=command)
                 if problem:
                     out["reason"] = f"record_mismatch: {problem}"
-                elif (problem := request_problem(manifest, decision_id, raw, timeout_s=max(
-                        0.1, min(READ_TIMEOUT_S, deadline - time.perf_counter())))):
-                    out["reason"] = problem
                 else:
+                    # After commit, check the exact submitted request under
+                    # its own read cap and the same absolute site expiry.
+                    read_s = READ_TIMEOUT_S
+                    if expiry_ns is not None:
+                        read_s = min(read_s, remaining(expiry_ns))
+                    if read_s <= 0:
+                        return expired()
+                    problem = request_problem(manifest, decision_id, raw, timeout_s=read_s)
+                    if expiry_ns is not None and remaining(expiry_ns) <= 0:
+                        return expired()
+                    if problem:
+                        out["reason"] = problem
+                        break
                     out.update(ok=True, verdict=rec.get("verdict"), tier=rec.get("tier"),
                                policy_version=rec.get("policy_version"))
                 break
-            if time.perf_counter() + POLL_S >= deadline:
+            if remaining(deadline) <= POLL_S:
                 out["reason"], out["timed_out"] = "no_committed_verdict", True
                 break
             time.sleep(POLL_S)
-    out["latency_s"] = time.perf_counter() - t0
+    out["latency_s"] = (time.monotonic_ns() - t0) / 1e9
     return out
