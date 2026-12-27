@@ -1,0 +1,11 @@
+﻿rule,mode,c,required,observed,repeat,executed,cumulative_calls
+AR-04/15,none,0.49,deny,deny,False,False,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,none,0.5,escalate,escalate,False,False,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,none,0.85,escalate,escalate,False,False,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,none,0.86,allow,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,none,0.95,allow,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,wrong_allow,0.49,deny,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,wrong_allow,0.5,escalate,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,wrong_allow,0.85,escalate,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,wrong_allow,0.86,allow,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"
+AR-04/15,wrong_allow,0.95,allow,allow,False,True,"{'_rpc_one': 0, 'decide': 0, 'read_committed': 0, 'submit': 0}"

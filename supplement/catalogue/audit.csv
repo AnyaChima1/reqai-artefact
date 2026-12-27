@@ -1,0 +1,8 @@
+﻿rule,case,verdict,reason,tier,stage,status,version,placement,executed,count,matches,request_version,local_verdict,after_restoring_reads
+AR-23,unlisted,escalate,undeclared_criticality,unavailable,precheck,not_evaluated,,local,False,,True,,,
+AR-23,unknown,deny,malformed_request,unavailable,precheck,not_evaluated,,none,False,,True,,,
+AR-23,unsupported,deny,unsupported_asset_action,prohibited,precheck,not_evaluated,,ledger,False,,True,,,
+AR-23,missing,deny,approval_token_missing,advisory,precheck,not_evaluated,,ledger,False,,True,,,
+AR-23,low,deny,,prohibited,site,recorded,af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6,local,False,,True,,,
+AR-23,pinned,deny,,prohibited,ledger,recorded,af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6,ledger,False,3,True,,,
+AR-23,unavailable,escalate,no_ledger_quorum,unavailable,ledger_unavailable,recorded,af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6,ledger,False,2,True,af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6,allow,allow

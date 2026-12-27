@@ -1,0 +1,4 @@
+{"asset": "bus-634", "action": "protection_trip", "signer": "malformed_request", "dispatch": "malformed", "applied": 0}
+{"asset": "regulator-reg1", "action": "protection_trip", "signer": "malformed_request", "dispatch": "malformed", "applied": 0}
+{"asset": "load-671", "action": "protection_trip", "signer": "malformed_request", "dispatch": "malformed", "applied": 0}
+{"asset": "bus-634", "action": "isolate_node", "signer": "allow", "dispatch": "executed", "applied": 1}

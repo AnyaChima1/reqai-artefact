@@ -1,0 +1,49 @@
+Configuration sweep: 19000 through 30000 ms accepted (integer ms).
+RQ1  52/58 specified, 42 verdict matches, 10 differences, 6 open. Agreed 67/67.
+     3 valid and 13 invalid configurations. Replay 296/296. Audit 12 decisions in 15 records.
+     Logs: 36 component tests, 3000 site inputs. Ledger fixture: 1500 vectors.
+RQ2  within bound: executed 1050/1050 allowed and 0/1008 forbidden
+RQ2  beyond bound: executed 228/600 allowed and 0/576 forbidden
+     single_engine_n4_k1_wrong_allow 150 / 186 forbidden executed
+     bft_decision_n4_k0_site_wrong_allow 78 / 186 forbidden executed
+RQ3  responses 22/26 cells met p99, 239/3042 late
+RQ3  executions 21/23 cells met p99, 4/975 late
+     set_regulator_tap 2886 within budget
+     reintegrate_node 936 within budget
+     All ledger 78/78 permitted isolations late. AR-21 p99 3005.161 ms, triple 9015.483 ms.
+Table 2 per cell: forbidden executed, allowed executed, p99 ms (isolation, tap, reintegration)
+all_ledger_n4_k0_none 0 114 2911.3 2638.7 2061.2
+all_ledger_n7_k0_none 0 114 3009.3 2657.3 2176.9
+bft_decision_n4_k0_none 0 114 21.7 2812.2 2069.7
+bft_decision_n4_k0_site_silent 0 0 1006.5 1006.5 1006.7
+bft_decision_n4_k0_site_slow 0 0 1007.1 1007.3 1009.2
+bft_decision_n4_k0_site_wrong_allow 78 114 16.3 2890.6 2071.5
+bft_decision_n4_k0_site_wrong_deny 0 75 10.6 2857.0 1913.6
+bft_decision_n4_k1_silent 0 114 10.0 3939.2 3578.1
+bft_decision_n4_k1_slow 0 114 8.5 7040.6 5753.4
+bft_decision_n4_k1_wrong_allow 0 114 9.7 5584.2 6036.2
+bft_decision_n4_k1_wrong_deny 0 114 9.2 5440.1 5102.2
+bft_decision_n4_k2_silent 0 39 10.8 15316.9 15276.2
+bft_decision_n4_k2_slow 0 114 8.3 6652.7 6884.0
+bft_decision_n4_k2_wrong_allow 0 78 10.6 15282.9 15273.3
+bft_decision_n4_k2_wrong_deny 0 39 9.3 15298.9 15299.9
+bft_decision_n7_k0_none 0 114 9.3 3005.2 2125.5
+bft_decision_n7_k1_silent 0 114 8.5 4432.8 3527.5
+bft_decision_n7_k1_slow 0 114 10.5 6796.0 7149.2
+bft_decision_n7_k1_wrong_allow 0 114 8.9 5383.1 5071.9
+bft_decision_n7_k1_wrong_deny 0 114 11.8 6050.9 4932.9
+bft_decision_n7_k2_silent 0 114 9.3 5713.9 4968.7
+bft_decision_n7_k2_slow 0 114 8.3 6515.3 6076.7
+bft_decision_n7_k2_wrong_allow 0 114 13.2 8860.1 7908.3
+bft_decision_n7_k2_wrong_deny 0 114 8.1 8917.1 8306.9
+bft_decision_n7_k3_silent 0 39 9.6 15343.7 15305.9
+bft_decision_n7_k3_slow 0 114 11.0 6526.6 5799.5
+bft_decision_n7_k3_wrong_allow 0 78 10.5 15320.7 15297.9
+bft_decision_n7_k3_wrong_deny 0 39 10.0 15310.8 15294.6
+single_engine_n4_k0_none 0 114 7.1 8.3 8.6
+single_engine_n4_k1_silent 0 0 1005.7 1006.0 1008.2
+single_engine_n4_k1_slow 0 0 1007.5 1006.8 1006.6
+single_engine_n4_k1_wrong_allow 150 114 12.8 13.9 13.1
+single_engine_n4_k1_wrong_deny 0 0 10.0 8.4 12.4
+Dedicated: 12/13 met p99, 30/13000 late, failed p99 24.780 ms. Missing approval: 144/144 denied.
+PASS

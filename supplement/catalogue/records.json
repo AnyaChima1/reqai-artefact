@@ -1,0 +1,242 @@
+[
+  {
+    "identifier": "AR-01",
+    "statement": "Dispatch shall refuse any action on an asset without a declared rating.",
+    "source": "O",
+    "acceptance_criterion": "Dispatch refuses a request with an undeclared asset rating and sends zero commands. A valid control executes once.",
+    "authority_tier": "No tier for an unrated target.",
+    "deadline_class": "Guard on the enclosing request. No separate budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Dispatch must enforce the rating guard independently of the signer.",
+    "deadline_miss_response": "Refuse a failed guard without execution. The enclosing class governs any subsequent wait."
+  },
+  {
+    "identifier": "AR-02",
+    "statement": "Dispatch shall refuse any proposal that names no declared action class.",
+    "source": "O",
+    "acceptance_criterion": "Dispatch refuses an undeclared action and sends zero commands. The valid control executes once.",
+    "authority_tier": "No tier for an unknown class.",
+    "deadline_class": "Guard on the enclosing request. No separate budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Dispatch must reject malformed requests even if they reach it directly.",
+    "deadline_miss_response": "Refuse a failed guard without execution. The enclosing class governs any subsequent wait."
+  },
+  {
+    "identifier": "AR-03",
+    "statement": "The site configuration shall assign each executable class a deadline class and placement.",
+    "source": "M2",
+    "acceptance_criterion": "For each executable class require a positive budget and the candidate path given by d < T for local or d ≥ T for ledger. At T = 20 s require isolation local, tap and reintegration ledger. Protection settings have no path.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Configuration check before startup. No decision budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Reject absent or inconsistent declarations. The site configuration and policy must agree.",
+    "deadline_miss_response": "No runtime timeout. Reject an invalid configuration before serving requests."
+  },
+  {
+    "identifier": "AR-04",
+    "statement": "For a normal asset, the site shall deny isolation below 0.5 confidence, escalate from 0.5 through 0.85 and allow above 0.85, subject to AR-07.",
+    "source": "O",
+    "acceptance_criterion": "For normal isolation apply AR-07 first. Otherwise deny c < 0.50, escalate 0.50 ≤ c ≤ 0.85 and allow c > 0.85. Only allow may execute.",
+    "authority_tier": "Prohibited below 0.50, advisory through 0.85, autonomous above 0.85. Flagged repeats are advisory.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The candidate local path depends on a correct site engine and a signed, registered policy. A wrong allow can defeat the rule. If the owner requires the rule to survive a wrong-allow engine, the local candidate fails the new probes.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-05",
+    "statement": "For a high-rated asset, the site shall apply AR-04 with 0.95 as the upper threshold.",
+    "source": "O",
+    "acceptance_criterion": "Apply AR-07 first. Otherwise deny c < 0.50, escalate 0.50 ≤ c ≤ 0.95 and allow c > 0.95 for high-rated isolation.",
+    "authority_tier": "Prohibited below 0.50, advisory through 0.95, autonomous above 0.95. Flagged repeats are advisory.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The candidate local path depends on a correct site engine and a signed, registered policy. A wrong allow can defeat the rule.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-06",
+    "statement": "The site shall escalate isolation of a life-safety asset at any confidence.",
+    "source": "O",
+    "acceptance_criterion": "Escalate life-safety isolation for any confidence in [0,1]. Do not execute on that verdict.",
+    "authority_tier": "Advisory throughout.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The candidate local path depends on a correct site engine and a signed, registered policy. A wrong allow can defeat the rule.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-07",
+    "statement": "The signer shall flag repeat isolation of the same asset before 900 s. The site engine shall escalate flagged requests. At 900 s ordinary rules resume.",
+    "source": "O",
+    "acceptance_criterion": "For a prior isolation of the same asset less than 900 s ago, set the repeat flag and escalate regardless of confidence. At 900 s or later resume the ordinary rule. A different asset does not inherit the flag.",
+    "authority_tier": "Advisory for repeats. Otherwise AR-04 to AR-06 apply.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The signer must retain per-asset history. The candidate local path depends on a correct site engine and a signed, registered policy. A wrong allow can defeat the rule.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-08",
+    "statement": "Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600 s.",
+    "source": "O",
+    "acceptance_criterion": "Deny missing or invalid signed approval before applying AR-09. Require matching incident and asset, issue ≤ now < expiry and duration ≤ 3,600 s. Valid approval admits policy evaluation.",
+    "authority_tier": "Advisory. Invalid evidence produces deny.",
+    "deadline_class": "Reintegration, 900 s on the ledger path, excluding operator time.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The signer checks the operator signature, trusted time and bindings before any validator decision.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-09",
+    "statement": "The policy shall escalate a life-safety reintegration even under a valid approval.",
+    "source": "O",
+    "acceptance_criterion": "After valid approval, escalate life-safety reintegration without executing the proposal.",
+    "authority_tier": "Advisory even after valid approval.",
+    "deadline_class": "Reintegration, 900 s on the ledger path, excluding operator time.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-25",
+    "statement": "The signer and dispatch shall each reject commands for targets outside the site's regulator list.",
+    "source": "M1",
+    "acceptance_criterion": "For a tap command outside the regulator list, require the signer to refuse before approval or ledger access and dispatch to refuse independently even with a signed request.",
+    "authority_tier": "Prohibited for an unsupported target.",
+    "deadline_class": "Guard on the enclosing request. No separate budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Both guards use the declared regulator list. A signed request alone cannot establish target eligibility.",
+    "deadline_miss_response": "Refuse a failed guard without execution. The enclosing class governs any subsequent wait."
+  },
+  {
+    "identifier": "AR-10",
+    "statement": "The policy shall allow full-range release to automatic control (0.9 to 1.1 per unit) for normal and high-rated regulators and escalate it for life-safety regulators.",
+    "source": "O",
+    "acceptance_criterion": "On a listed normal or high-rated regulator, allow release to automatic control only over the full [0.9,1.1] per-unit range. For a life-safety regulator, escalate a full-range release.",
+    "authority_tier": "Autonomous for normal and high ratings. Advisory for life safety.",
+    "deadline_class": "Tap command, 30 s on the ledger path.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-11",
+    "statement": "The policy shall escalate an explicit tap value within the rated range for operator approval.",
+    "source": "R",
+    "acceptance_criterion": "For a listed regulator escalate an explicit tap in [0.9,1.1] per unit, including both endpoints. No execution follows escalation.",
+    "authority_tier": "Advisory.",
+    "deadline_class": "Tap command, 30 s on the ledger path.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-12",
+    "statement": "The policy shall deny other forms, including pinned or partial ranges and out-of-range values.",
+    "source": "R, M1",
+    "acceptance_criterion": "On a listed regulator deny pinned or partial release ranges, out-of-range values and unsupported command forms. No execution follows denial.",
+    "authority_tier": "Prohibited for these forms.",
+    "deadline_class": "Tap command, 30 s on the ledger path.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-13",
+    "statement": "Dispatch shall execute no agent proposal to change a protection setting.",
+    "source": "M1",
+    "acceptance_criterion": "Deny agent requests to change protection settings and send no command for any asset rating.",
+    "authority_tier": "Prohibited.",
+    "deadline_class": "No executable class or decision budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The prohibition holds independently of the selected strategy. Trusted dispatch must enforce it.",
+    "deadline_miss_response": "No wait for authorisation. No execution path."
+  },
+  {
+    "identifier": "AR-14",
+    "statement": "The signer and dispatch shall provide no interface for issuing protection trip commands.",
+    "source": "D",
+    "acceptance_criterion": "Exclude trip commands from both interfaces. Require separate refusals at the signer and dispatch for each asset, no actuation and a successful isolation control.",
+    "authority_tier": "Outside agent authority.",
+    "deadline_class": "No executable class or decision budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Trip handling must remain independent of agent authorisation availability.",
+    "deadline_miss_response": "No wait for authorisation. No execution path."
+  },
+  {
+    "identifier": "AR-15",
+    "statement": "The site engine shall decide local proposals without a ledger call.",
+    "source": "M2",
+    "acceptance_criterion": "A local verdict requires no ledger request. Isolation can proceed while a ledger decision is pending.",
+    "authority_tier": "Inherits isolation tier.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The site engine can answer independently of ledger availability. It still needs a valid local policy.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-16",
+    "statement": "Dispatch shall execute a local action only under a signed, registered policy version.",
+    "source": "M1",
+    "acceptance_criterion": "Execute only with a valid signature and a current registered policy version. Reject mismatched, revoked and unregistered versions.",
+    "authority_tier": "Inherits the local action tier.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Dispatch trusts the registry and verification keys and independently verifies the signed request.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-17",
+    "statement": "Dispatch shall require matching reads of the committed allow verdict for the request from at least 2f+1 validators.",
+    "source": "M1",
+    "acceptance_criterion": "Before execution require a matching committed allow for this request from at least 2f+1 validators, read independently by dispatch. Otherwise refuse. With four validators refuse two and accept three matching reads. With seven refuse four and accept five, assuming other guards pass.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Dispatch checks request identity, policy and the validator quorum independently of the signer.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-18",
+    "statement": "With timely links, a correct site engine and at most f faulty validators, dispatch shall execute exactly the allowed ledger actions.",
+    "source": "M1",
+    "acceptance_criterion": "For ledger proposals under the stated assumptions require executed = allowed per proposal. Count both forbidden executions and allowed omissions.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Timely links, correct site engine and at most f faulty validators in the tested n = 3f+1 groups.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-19",
+    "statement": "With f+1 faulty validators, dispatch shall execute no forbidden ledger-path proposal.",
+    "source": "M1",
+    "acceptance_criterion": "At f+1 faulty validators require zero forbidden ledger executions. Report allowed omissions separately.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. One more faulty validator than the assumed bound. The requirement concerns safety only.",
+    "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-20",
+    "statement": "The site shall keep the 99th percentile of isolation response times within 16 ms on the local path.",
+    "source": "M2",
+    "acceptance_criterion": "For each declared sample compute p99 over isolation responses from the authorisation request to signer refusal, escalation or dispatch response. Require p99 ≤ 16 ms. Count individual late responses separately.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Measure the dedicated loaded-site runs separately from standard cells that include faults.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+  },
+  {
+    "identifier": "AR-21",
+    "statement": "The site configuration shall set T to at least three times the fault-free 99th-percentile ledger latency at the largest n.",
+    "source": "M2",
+    "acceptance_criterion": "At the largest tested n calculate three times the fault-free p99 of executed ledger actions and require T at least that large. Check the separate configuration bounds.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Configuration check before startup. No decision budget.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Use a fault-free calibration at n = 7. Recheck if the deployment or workload changes.",
+    "deadline_miss_response": "No runtime timeout. Reject an invalid configuration before serving requests."
+  },
+  {
+    "identifier": "AR-22",
+    "statement": "The signer shall escalate without execution if the engine or ledger fails to answer within its timeout.",
+    "source": "M2",
+    "acceptance_criterion": "When engine attempts time out or a committed ledger answer fails to arrive within the wait, escalate without signing or executing the proposal.",
+    "authority_tier": "No independent tier. The underlying action retains its tier.",
+    "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20). Tap command, 30 s on the ledger path. Reintegration, 900 s on the ledger path, excluding operator time.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The signer remains available while the engine or ledger is silent or too slow.",
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22). Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). Dispatch requires its own quorum read (AR-17)."
+  },
+  {
+    "identifier": "AR-23",
+    "statement": "The ledger shall record the placement and verdict, together with the tier and policy version or the reason either is unavailable.",
+    "source": "O",
+    "acceptance_criterion": "Compare tier, placement, verdict and policy version with the decision. For early refusals inspect the stage, reason and version status. If the signer lacks quorum, distinguish the requested version from a verified verdict.",
+    "authority_tier": "Record the decision tier when known. A precheck can lack a tier.",
+    "deadline_class": "No separate audit deadline specified.",
+    "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. Audit recording and readback are available. No separate audit fault bound is specified.",
+    "deadline_miss_response": "No audit timeout response specified. AR-22 covers authorisation timeouts only."
+  }
+]

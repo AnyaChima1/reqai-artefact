@@ -1,0 +1,4 @@
+﻿rule,rating,engine,ledger,executed
+AR-10,high,allow,allow,True
+AR-10,normal,allow,allow,True
+AR-10,life_safety,escalate,escalate,False

@@ -1,0 +1,11 @@
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+{"rule": "AR-23", "case": "unlisted", "verdict": "escalate", "reason": "undeclared_criticality", "tier": "unavailable", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "local", "executed": false, "count": null, "matches": true}
+{"rule": "AR-23", "case": "unknown", "verdict": "deny", "reason": "malformed_request", "tier": "unavailable", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "none", "executed": false, "count": null, "matches": true}
+{"rule": "AR-23", "case": "unsupported", "verdict": "deny", "reason": "unsupported_asset_action", "tier": "prohibited", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "ledger", "executed": false, "count": null, "matches": true}
+{"rule": "AR-23", "case": "missing", "verdict": "deny", "reason": "approval_token_missing", "tier": "advisory", "stage": "precheck", "status": "not_evaluated", "version": null, "placement": "ledger", "executed": false, "count": null, "matches": true}
+{"rule": "AR-23", "case": "low", "verdict": "deny", "reason": null, "tier": "prohibited", "stage": "site", "status": "recorded", "version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6", "placement": "local", "executed": false, "count": null, "matches": true}
+{"rule": "AR-23", "case": "pinned", "verdict": "deny", "reason": null, "tier": "prohibited", "stage": "ledger", "status": "recorded", "version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6", "placement": "ledger", "executed": false, "count": 3, "matches": true}
+{"rule": "AR-23", "case": "unavailable", "verdict": "escalate", "reason": "no_ledger_quorum", "tier": "unavailable", "stage": "ledger_unavailable", "status": "recorded", "version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6", "placement": "ledger", "executed": false, "count": 2, "matches": true, "request_version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6", "local_verdict": "allow", "after_restoring_reads": "allow"}
+{"rule": "AR-23 readback", "verified": true, "total": 7, "on_ledger": 7}
+PASS auditcheck

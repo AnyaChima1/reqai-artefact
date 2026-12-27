@@ -1,0 +1,5 @@
+﻿rule,n,visible,observed,executed,reason,applied
+AR-17,4,2,2,False,no_ledger_quorum,0
+AR-17,4,3,3,True,executed,1
+AR-17,7,4,4,False,no_ledger_quorum,0
+AR-17,7,5,5,True,executed,1

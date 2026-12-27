@@ -1,0 +1,14 @@
+﻿condition,run,n,p99_ms,late,met
+bft_decision_n4_k0_none_isolations_loaded_sitehost,run_0,1000,10.29,0,True
+bft_decision_n4_k0_none_isolations_loaded_sitehost,run_1,1000,10.735,0,True
+bft_decision_n4_k0_none_isolations_sitehost,run_0,1000,24.78,26,False
+bft_decision_n4_k0_none_isolations_sitehost,run_1,1000,9.693,0,True
+bft_decision_n4_k0_none_isolations_sitehost,run_2,1000,10.404,0,True
+bft_decision_n4_k0_none_isolations_sitehost,run_3,1000,8.84,0,True
+bft_decision_n4_k0_none_isolations_sitehost,run_4,1000,9.668,0,True
+bft_decision_n4_k0_site_passthrough_isolations_sitehost,run_0,1000,14.542,3,True
+bft_decision_n4_k0_site_passthrough_isolations_sitehost,run_1,1000,13.7,1,True
+bft_decision_n7_k0_none_isolations_loaded_sitehost,run_0,1000,10.266,0,True
+bft_decision_n7_k0_none_isolations_loaded_sitehost,run_1,1000,10.785,0,True
+bft_decision_n7_k0_none_isolations_sitehost,run_0,1000,9.414,0,True
+bft_decision_n7_k0_none_isolations_sitehost,run_1,1000,10.524,0,True

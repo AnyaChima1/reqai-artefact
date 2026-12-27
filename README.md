@@ -1,0 +1,71 @@
+# Deadline-Aware Placement of Authority Requirements for Autonomous Agents in Cyber-Physical Systems
+
+Replication package for the paper. It contains the policy, the site configuration, the enforcement code, the tests, the experiment records and a results checker.
+
+## Check the results
+
+Run both commands at the repository root with Python 3.11. They use the standard library, read the recorded measurements and need no cloud credentials.
+
+```sh
+python3.11 verify.py
+python3.11 supplement/verify_supplement.py
+```
+
+`verify.py` checks the input hashes, exercises the placement rule, recomputes every count and response time reported in the paper, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1.
+
+## Contents
+
+| Path | Content |
+|---|---|
+| [docs/reqai-authority-requirements.md](docs/reqai-authority-requirements.md) | The 24 authority requirements of Table 1 with their trace links |
+| [supplement/catalogue/](supplement/catalogue/) | Eight-field record for each requirement and its test traces ([CSV](supplement/catalogue/catalogue.csv), `index.html` for offline search) |
+| [governance/reqai/reqai.rego](governance/reqai/reqai.rego) | Policy |
+| [sites/reqai-substation.toml](sites/reqai-substation.toml) | Site configuration with deadlines, threshold and timeouts |
+| [agents/](agents/), [coordination/](coordination/) | Signer, dispatch, site engine client, ledger application and tests |
+| [evidence/paper/](evidence/paper/) | Inputs for the reported results, pinned in [SHA256SUMS](evidence/paper/SHA256SUMS) |
+| [evidence/ws18/](evidence/ws18/) | Raw experiment records |
+| [figures/make_figures.py](figures/make_figures.py) | Figures 1 and 2 |
+
+## Evidence by research question
+
+| Question | Result | Evidence |
+|---|---|---|
+| RQ1. How does each authority requirement trace to a test, and what specification defects does the trace reveal? | Of 58 cases, 52 had expectations and 42 verdicts matched. The 58 cases and nine controls match the resolved expectations. C55 led to AR-25. | [Initial comparison](evidence/ws18/r2/conformance/conformance.json), [cases](evidence/paper/cases.json), [resolved expectations](evidence/paper/expected.json), [outcomes](evidence/paper/conformance-final.json) |
+| | 36 component tests, 3,000 site inputs, 1,500 ledger vectors, three valid and 13 invalid configurations, 296 of 296 replayed outcomes. | [Test log](evidence/paper/local-checks.txt), [ledger vectors](coordination/cometbft_daaisa/testdata/reqai_vectors.json), [configuration checks](evidence/paper/placement-final.json), [replay](evidence/paper/replay/) |
+| | 12 authorization entries among 15 audit records. | [Audit readback](evidence/paper/readback-plant_verified.json), [co-simulation](evidence/paper/cosimulation.json) |
+| RQ2. Under faults, which forbidden proposals execute and which allowed proposals fail to execute? | With a site engine that allowed every proposal, dispatch executed 150 of 186 forbidden proposals under single-engine placement and 78 under deadline-aware placement. The signer denied 144 of 144 reintegration requests without approval. | 33 cloud cells with 9,900 requests under `evidence/ws18/r2/e16*-oracle`, [Table 2 groups](evidence/paper/table2.json), [approval runs](evidence/paper/observations.csv) |
+| RQ3. How often do checks on each path meet their stated deadlines? | 22 of 26 deadline-aware cells met the 16 ms isolation deadline at p99. On a dedicated host, 12 of 13 runs met it and 30 of 13,000 responses exceeded 16 ms. | Same cloud cells, [dedicated runs](evidence/paper/observations.csv) |
+
+The measured interval runs from the authorization request to the signer or dispatch response. For a sorted sample of length N, p99 is the value at zero-based index `round(0.99 * (N - 1))`. Table 2 pools the three runs of a cell. The dedicated runs are computed per run.
+
+The 33 cloud cells predate the corrections to the asset-rating check at dispatch (AR-01) and the audit records (AR-23). The dedicated runs, the four approval conditions and the replay use the corrected implementation. The replay compares verdict and execution for eight requests per condition and takes no new timings.
+
+## Run the implementation
+
+Use Python 3.11, OPA 1.18.1 and the CometBFT 0.38.12 application and fault binaries ([build instructions](coordination/cometbft_daaisa/build.sh)). The tests create local validators and keys, so use a disposable working directory.
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+pip install requests cryptography pytest
+export DAAISA_OPA_BIN=/absolute/path/to/opa
+export DAAISA_COMETBFT_BIN=/absolute/path/to/cometbft
+export DAAISA_COMETBFT_FAULTS_BIN=/absolute/path/to/cometbft-faults
+python -m pytest -o addopts="" -q agents/core/test_reqai.py -rs
+python scripts/reqai/ledger_vectors.py --check
+python -m scripts.reqai.paired
+python -m scripts.reqai.boundary_check
+python -m scripts.reqai.check_ar07 > ar07-live.csv
+diff -u evidence/paper/ar07.csv ar07-live.csv
+python -m agents.evaluation.e16_conformance conformance --cases evidence/paper/cases.json --expected evidence/paper/expected.json --out cases-live.json
+python -m agents.evaluation.e16_conformance placement --out placement-live.json
+python scripts/reqai/r3_regression.py --out replay-live
+```
+
+The local tests for AR-04, AR-09, AR-14, AR-15, AR-17 and AR-23 are described in [supplement/README.md](supplement/README.md). The [co-simulation driver](agents/evaluation/e16_cosim.py) needs the full plant environment, so the checker reads its saved output. The recording interface captures a dispatched command and gives no evidence of physical isolation.
+
+To draw the figures, install matplotlib and run `python figures/make_figures.py`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

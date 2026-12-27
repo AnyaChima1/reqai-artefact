@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.3, pluggy-1.7.0
+rootdir: [workspace]/pass1-review/snapshot
+configfile: pytest.ini
+plugins: anyio-4.14.1, langsmith-0.9.6
+collected 36 items
+
+agents/core/test_reqai.py ....................................           [100%]
+
+======================== 36 passed in 212.61s (0:03:32) ========================

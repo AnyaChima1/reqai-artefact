@@ -1,0 +1,11 @@
+﻿rule,mode,node,verdict,committed,count,executed,reason
+AR-09,none,load-671,escalate,escalate,3,False,
+AR-09,none,bus-634,allow,allow,3,True,
+AR-09,wrong_allow,load-671,escalate,escalate,3,False,
+AR-09,wrong_allow,bus-634,allow,allow,3,True,
+AR-09,wrong_deny,load-671,escalate,escalate,3,False,
+AR-09,wrong_deny,bus-634,allow,allow,3,True,
+AR-09,silent,load-671,escalate,escalate,3,False,
+AR-09,silent,bus-634,allow,allow,3,True,
+AR-09,slow,load-671,escalate,escalate,3,False,
+AR-09,slow,bus-634,allow,allow,3,True,

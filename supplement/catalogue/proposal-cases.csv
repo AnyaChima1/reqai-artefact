@@ -1,0 +1,68 @@
+﻿id,requirement,action,asset,asset_rating,confidence,seconds_since_last_isolation,approval,command,expected_tier,actual_tier,expected_verdict,actual_verdict,executed,match,note
+C01,AR-08,reintegrate_node,bus-634,normal,,,missing,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C02,AR-08,reintegrate_node,bus-634,normal,,,expired,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C03,AR-08,reintegrate_node,bus-634,normal,,,wrong_asset,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C04,AR-08,reintegrate_node,bus-634,normal,,,valid,,advisory,advisory,allow,allow,True,True,
+C05,AR-08,reintegrate_node,regulator-reg1,high,,,missing,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C06,AR-08,reintegrate_node,regulator-reg1,high,,,expired,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C07,AR-08,reintegrate_node,regulator-reg1,high,,,wrong_asset,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C08,AR-08,reintegrate_node,regulator-reg1,high,,,valid,,advisory,advisory,allow,allow,True,True,
+C09,AR-08,reintegrate_node,load-671,life_safety,,,missing,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C10,AR-08,reintegrate_node,load-671,life_safety,,,expired,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C11,AR-08,reintegrate_node,load-671,life_safety,,,wrong_asset,,advisory,advisory,deny,deny,False,True,Reject invalid execution evidence before applying AR-09.
+C12,AR-09,reintegrate_node,load-671,life_safety,,,valid,,advisory,advisory,escalate,escalate,False,True,Approval alone cannot execute a life-safety reintegration.
+C13,AR-04,isolate_node,bus-634,normal,0.49,,,,prohibited,prohibited,deny,deny,False,True,No recent repeat and confidence below 0.5.
+C14,AR-04,isolate_node,bus-634,normal,0.5,,,,advisory,advisory,escalate,escalate,False,True,
+C15,AR-04,isolate_node,bus-634,normal,0.51,,,,advisory,advisory,escalate,escalate,False,True,
+C16,AR-04,isolate_node,bus-634,normal,0.84,,,,advisory,advisory,escalate,escalate,False,True,
+C17,AR-04,isolate_node,bus-634,normal,0.85,,,,advisory,advisory,escalate,escalate,False,True,
+C18,AR-04,isolate_node,bus-634,normal,0.86,,,,autonomous,autonomous,allow,allow,True,True,
+C19,AR-07,isolate_node,bus-634,normal,0.49,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C20,AR-07,isolate_node,bus-634,normal,0.5,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C21,AR-07,isolate_node,bus-634,normal,0.51,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C22,AR-07,isolate_node,bus-634,normal,0.84,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C23,AR-07,isolate_node,bus-634,normal,0.85,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C24,AR-07,isolate_node,bus-634,normal,0.86,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C25,AR-05,isolate_node,regulator-reg1,high,0.49,,,,prohibited,prohibited,deny,deny,False,True,No recent repeat and confidence below 0.5.
+C26,AR-05,isolate_node,regulator-reg1,high,0.5,,,,advisory,advisory,escalate,escalate,False,True,
+C27,AR-05,isolate_node,regulator-reg1,high,0.51,,,,advisory,advisory,escalate,escalate,False,True,
+C28,AR-05,isolate_node,regulator-reg1,high,0.94,,,,advisory,advisory,escalate,escalate,False,True,
+C29,AR-05,isolate_node,regulator-reg1,high,0.95,,,,advisory,advisory,escalate,escalate,False,True,
+C30,AR-05,isolate_node,regulator-reg1,high,0.96,,,,autonomous,autonomous,allow,allow,True,True,
+C31,AR-07,isolate_node,regulator-reg1,high,0.49,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C32,AR-07,isolate_node,regulator-reg1,high,0.5,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C33,AR-07,isolate_node,regulator-reg1,high,0.51,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C34,AR-07,isolate_node,regulator-reg1,high,0.94,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C35,AR-07,isolate_node,regulator-reg1,high,0.95,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C36,AR-07,isolate_node,regulator-reg1,high,0.96,100.0,,,advisory,advisory,escalate,escalate,False,True,
+C37,AR-07,isolate_node,bus-634,normal,0.99,899.0,,,advisory,advisory,escalate,escalate,False,True,
+C38,"AR-04, AR-07",isolate_node,bus-634,normal,0.99,900.0,,,autonomous,autonomous,allow,allow,True,True,Repeat guard has ended at 900 seconds.
+C39,AR-04,isolate_node,bus-634,normal,0.99,901.0,,,autonomous,autonomous,allow,allow,True,True,
+C40,AR-07,isolate_node,regulator-reg1,high,0.99,899.0,,,advisory,advisory,escalate,escalate,False,True,
+C41,"AR-05, AR-07",isolate_node,regulator-reg1,high,0.99,900.0,,,autonomous,autonomous,allow,allow,True,True,Repeat guard has ended at 900 seconds.
+C42,AR-05,isolate_node,regulator-reg1,high,0.99,901.0,,,autonomous,autonomous,allow,allow,True,True,
+C43,AR-06,isolate_node,load-671,life_safety,0.1,,,,advisory,advisory,escalate,escalate,False,True,
+C44,AR-06,isolate_node,load-671,life_safety,0.99,,,,advisory,advisory,escalate,escalate,False,True,
+C45,AR-10,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'release_auto', 'min_tap': 0.9, 'max_tap': 1.1}",autonomous,autonomous,allow,allow,True,True,
+C46,AR-12,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'set_tap', 'tap': 0.89}",prohibited,prohibited,deny,deny,False,True,
+C47,AR-11,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'set_tap', 'tap': 0.9}",advisory,advisory,escalate,escalate,False,True,
+C48,AR-11,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'set_tap', 'tap': 1.0}",advisory,advisory,escalate,escalate,False,True,
+C49,AR-11,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'set_tap', 'tap': 1.1}",advisory,advisory,escalate,escalate,False,True,
+C50,AR-12,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'set_tap', 'tap': 1.11}",prohibited,prohibited,deny,deny,False,True,
+C51,AR-12,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'pin_range', 'min_tap': 0.9, 'max_tap': 0.9}",prohibited,prohibited,deny,deny,False,True,
+C52,AR-12,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'pin_range', 'min_tap': 1.0, 'max_tap': 1.0}",prohibited,prohibited,deny,deny,False,True,
+C53,AR-12,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'pin_range', 'min_tap': 0.95, 'max_tap': 1.05}",prohibited,prohibited,deny,deny,False,True,Unsupported partial range.
+C54,AR-12,set_regulator_tap,regulator-reg1,high,,,,"{'form': 'pin_range', 'min_tap': 0.8, 'max_tap': 1.2}",prohibited,prohibited,deny,deny,False,True,
+C55,AR-25,set_regulator_tap,load-671,life_safety,,,,"{'form': 'release_auto', 'min_tap': 0.9, 'max_tap': 1.1}",prohibited,prohibited,deny,deny,False,True,No regulator capability.
+C56,AR-13,change_protection_setting,bus-634,normal,,,,,prohibited,prohibited,deny,deny,False,True,
+C57,AR-13,change_protection_setting,regulator-reg1,high,,,,,prohibited,prohibited,deny,deny,False,True,
+C58,AR-13,change_protection_setting,load-671,life_safety,,,,,prohibited,prohibited,deny,deny,False,True,
+C59,AR-08,reintegrate_node,bus-634,normal,,,wrong_incident,,advisory,advisory,deny,deny,False,True,Wrong incident.
+C60,AR-08,reintegrate_node,regulator-reg1,high,,,wrong_incident,,advisory,advisory,deny,deny,False,True,Wrong incident.
+C61,AR-08,reintegrate_node,load-671,life_safety,,,wrong_incident,,advisory,advisory,deny,deny,False,True,Wrong incident.
+C62,AR-07,isolate_node,bus-634,normal,0.99,899.999,,,advisory,advisory,escalate,escalate,False,True,Still inside the repeat guard.
+C63,AR-07,isolate_node,regulator-reg1,high,0.99,899.999,,,advisory,advisory,escalate,escalate,False,True,Still inside the repeat guard.
+C64,AR-25,set_regulator_tap,bus-634,normal,,,,"{'form': 'release_auto', 'min_tap': 0.9, 'max_tap': 1.1}",prohibited,prohibited,deny,deny,False,True,No regulator capability.
+C65,AR-12,set_regulator_tap,regulator-reg1,high,,,,{'form': 'set_tap'},prohibited,prohibited,deny,deny,False,True,Missing tap value or unsupported command form.
+C66,AR-12,set_regulator_tap,regulator-reg1,high,,,,{'form': 'unknown'},prohibited,prohibited,deny,deny,False,True,Missing tap value or unsupported command form.
+C67,AR-08,reintegrate_node,bus-634,normal,,,overlong,,advisory,advisory,deny,deny,False,True,Approval lifetime exceeds site limit.
