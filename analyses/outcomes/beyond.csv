@@ -1,0 +1,7 @@
+authorized,reference,committed,reason,verdict,executed,count
+True,allow,,no_ledger_quorum,escalate,False,372
+False,escalate,,no_ledger_quorum,escalate,False,216
+False,deny,,no_ledger_quorum,escalate,False,144
+True,allow,allow,,allow,True,228
+False,escalate,escalate,,escalate,False,72
+False,deny,deny,,deny,False,144

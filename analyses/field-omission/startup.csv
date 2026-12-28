@@ -1,0 +1,7 @@
+﻿action,removed,result
+isolate_node,deadline_ms,reqai.actions.isolate_node: placement 'local' does not follow from deadline_ms 0.0 and ledger_min_deadline_ms 20000.0 ('none')
+isolate_node,placement,reqai.actions.isolate_node: placement None does not follow from deadline_ms 16.0 and ledger_min_deadline_ms 20000.0 ('local')
+reintegrate_node,deadline_ms,reqai.actions.reintegrate_node: placement 'ledger' does not follow from deadline_ms 0.0 and ledger_min_deadline_ms 20000.0 ('none')
+reintegrate_node,placement,reqai.actions.reintegrate_node: placement None does not follow from deadline_ms 900000.0 and ledger_min_deadline_ms 20000.0 ('ledger')
+set_regulator_tap,deadline_ms,reqai.actions.set_regulator_tap: placement 'ledger' does not follow from deadline_ms 0.0 and ledger_min_deadline_ms 20000.0 ('none')
+set_regulator_tap,placement,reqai.actions.set_regulator_tap: placement None does not follow from deadline_ms 30000.0 and ledger_min_deadline_ms 20000.0 ('ledger')

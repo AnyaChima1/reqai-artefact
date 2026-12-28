@@ -1,0 +1,7 @@
+﻿case,rule,tier,verdict,action,class_path_from_manifest,deadline_ms
+C04,AR-08,advisory,allow,reintegrate_node,ledger,900000.0
+C17,AR-04,advisory,escalate,isolate_node,local,16.0
+C18,AR-04,autonomous,allow,isolate_node,local,16.0
+C44,AR-06,advisory,escalate,isolate_node,local,16.0
+C45,AR-10,autonomous,allow,set_regulator_tap,ledger,30000.0
+C48,AR-11,advisory,escalate,set_regulator_tap,ledger,30000.0

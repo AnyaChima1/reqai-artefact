@@ -4,15 +4,20 @@ Replication package for the paper. It contains the policy, the site configuratio
 
 ## Check the results
 
-Run all three commands from the repository root with Python 3.11. They use the standard library and need no cloud credentials.
+Run these commands from the repository root with Python 3.11. The five checks use the standard library and need no cloud credentials.
 
 ```sh
 python3.11 verify.py
 python3.11 supplement/verify_supplement.py
 python3.11 verify_threshold.py
+python3.11 -B analyses/field-omission/check.py
+python3.11 -B analyses/outcomes/analyse.py
+git diff --exit-code HEAD -- analyses
 ```
 
-`verify.py` checks the input hashes, exercises the placement rule, recomputes every count and response time reported in the paper, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1.
+`verify.py` checks the input hashes, exercises the placement rule, recomputes the main counts and response times, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1.
+
+The [field-omission analysis](analyses/field-omission/) compares the 24 requirement records and their configured paths. The [outcome analysis](analyses/outcomes/) compares verdicts, execution and response times across the 116 saved runs. Both scripts regenerate their CSV files in place. The final Git command prints nothing when the files match.
 
 [`verify_threshold.py`](verify_threshold.py) checks that the site's placements stay the same across all 10,001 thresholds from 20,000 to 30,000 ms in 1 ms steps. At each threshold, it tests synthetic deadlines 1 ms below, exactly at and 1 ms above the threshold and checks that the rule rejects inconsistent placements.
 
