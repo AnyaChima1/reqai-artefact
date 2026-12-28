@@ -15,7 +15,7 @@ python3.11 -B analyses/outcomes/analyse.py
 git diff --exit-code HEAD -- analyses
 ```
 
-`verify.py` checks the input hashes, exercises the placement rule, recomputes the main counts and response times, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1.
+`verify.py` checks the input hashes, exercises the placement rule, recomputes the main counts and response times, prints each cell of Table 2 and ends with **PASS**. `verify_supplement.py` checks the 24 requirement records against Table 1 and verifies the [local observations](supplement/README.md) for reintegration, policy versions, delays and expiry.
 
 The [field-omission analysis](analyses/field-omission/) compares the 24 requirement records and their configured paths. The [outcome analysis](analyses/outcomes/) compares verdicts, execution and response times across the 116 saved runs. Both scripts regenerate their CSV files in place. The final Git command prints nothing when the files match.
 
@@ -74,7 +74,7 @@ python scripts/reqai/r3_regression.py --out replay-live
 
 The local tests for AR-04, AR-09, AR-14, AR-15, AR-17 and AR-23 are described in [supplement/README.md](supplement/README.md). The [co-simulation driver](agents/evaluation/e16_cosim.py) needs the full plant environment, so the checker reads its saved output. The recording interface captures a dispatched command and gives no evidence of physical isolation.
 
-To draw the figures, install matplotlib and run `python figures/make_figures.py`.
+To draw the figures, install matplotlib and run `python figures/make_figures.py`. For the manuscript rendering, use Matplotlib 3.9.4 for Figure 1 (`fig_model()`) and 3.11.0 for Figure 2 (`fig_paths()`). From the figures directory, run `python -c "import make_figures as f; f.fig_paths()"` in the corresponding environment, substituting `fig_model()` for Figure 1.
 
 ## Licence
 

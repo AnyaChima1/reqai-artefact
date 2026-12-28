@@ -25,7 +25,7 @@ AR-07 | The signer shall flag repeat isolation of the same asset before 900 s. T
 ID | Statement | Source | Check
 ---|---|---|---
 AR-08 | Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600 s. | O | T, P, F
-AR-09 | The policy shall escalate a life-safety reintegration even under a valid approval. | O | P, F
+AR-09 | If AR-08 passes, allow normal and high-rated assets and escalate life-safety cases. | O | P, F
 
 ## Regulator tap commands (30 s, ledger)
 
@@ -54,7 +54,7 @@ AR-18 | With timely links, a correct site engine and at most f faulty validators
 AR-19 | With f+1 faulty validators, dispatch shall execute no forbidden ledger-path proposal. | M1 | T, F
 AR-20 | The site shall keep the 99th percentile of isolation response times within 16 ms on the local path. | M2 | L
 AR-21 | The site configuration shall set T to at least three times the fault-free 99th-percentile ledger latency at the largest n. | M2 | L
-AR-22 | The signer shall escalate without execution if the engine or ledger fails to answer within its timeout. | M2 | T, F
+AR-22 | The signer shall escalate without execution on engine timeout (1 s) or commitment timeout (15 s). | M2 | T, F
 AR-23 | The ledger shall record the placement and verdict, together with the tier and policy version or the reason either is unavailable. | O | A
 
 O denotes operating and audit rules, R asset ratings, D the IETF draft, M1 a wrong verdict and M2 a late verdict.

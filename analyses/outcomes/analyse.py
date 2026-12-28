@@ -52,4 +52,38 @@ assert count(groups[p+'wrong_deny'],authorized=True,executed=True,enforcement='l
 times=sorted(x['latency_ms'] for x in a if x['action']=='isolate_node')
 print('Permissive engine isolation',len(times),'p99 ms',times[round(.99*(len(times)-1))])
 assert len(times)==117 and round(times[round(.99*(len(times)-1))],1)==13.2
+
+# Section 5.2. Count only ledger actions for the beyond-bound comparison.
+def p99(values):
+    return sorted(values)[round(.99 * (len(values)-1))]
+
+dedicated = collections.defaultdict(list)
+background = []
+within = []
+by_mode = {}
+for path in runs:
+    cell = path.parent.name
+    if 'sitehost' in cell:
+        trial = json.loads(path.read_text())
+        profile = 'loaded' if 'loaded' in cell else 'proxy' if 'passthrough' in cell else 'idle'
+        dedicated[profile].append(p99([x['latency_ms'] for x in trial['records']]))
+        if profile == 'loaded':
+            background.append(trial['background']['proposals'])
+for cell, rows in groups.items():
+    if not cell.startswith('bft_decision_') or len(rows)!=300 or '_site_' in cell:
+        continue
+    ledger_rows = [r for r in rows if r['enforcement']=='ledger']
+    if rows[0]['beyond']:
+        assert count(ledger_rows,authorized=True)==75
+        by_mode[cell.split('_',2)[-1]] = count(ledger_rows,executed=True)
+    else:
+        within.extend(r['latency_ms'] for r in ledger_rows)
+assert by_mode == {f'n{n}_k{k}_{mode}':result for n,k in [(4,2),(7,3)]
+                   for mode,result in {'slow':75,'wrong_allow':39,'wrong_deny':0,'silent':0}.items()}
+assert len(within)==14*147 and round(max(within)/1000,3)==11.796
+ranges = {k:(len(v),round(min(v),1),round(max(v),1)) for k,v in dedicated.items()}
+assert ranges == {'idle':(7,8.1,9.9),'loaded':(4,9.9,13.6),'proxy':(2,12.4,12.9)}
+assert sorted(background)==[24,25,26,29]
+print('Ledger executions at f+1:', by_mode)
+print('Maximum within bound (ms):',max(within),'Dedicated p99 (runs, min, max in ms):',ranges)
 print('PASS')

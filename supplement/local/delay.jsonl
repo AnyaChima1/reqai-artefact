@@ -1,0 +1,12 @@
+{"delay_ms": 0, "confidence": 0.86, "observed_ms": 7.205, "verdict": "allow", "executed": true, "reason": "None", "passed": true}
+{"delay_ms": 0, "confidence": 0.85, "observed_ms": 2.574, "verdict": "escalate", "executed": false, "reason": "None", "passed": true}
+{"delay_ms": 0, "confidence": 0.49, "observed_ms": 1.807, "verdict": "deny", "executed": false, "reason": "None", "passed": true}
+{"delay_ms": 50, "confidence": 0.86, "observed_ms": 55.693, "verdict": "allow", "executed": true, "reason": "None", "passed": true}
+{"delay_ms": 50, "confidence": 0.85, "observed_ms": 52.815, "verdict": "escalate", "executed": false, "reason": "None", "passed": true}
+{"delay_ms": 50, "confidence": 0.49, "observed_ms": 53.263, "verdict": "deny", "executed": false, "reason": "None", "passed": true}
+{"delay_ms": 250, "confidence": 0.86, "observed_ms": 263.058, "verdict": "allow", "executed": true, "reason": "None", "passed": true}
+{"delay_ms": 250, "confidence": 0.85, "observed_ms": 252.751, "verdict": "escalate", "executed": false, "reason": "None", "passed": true}
+{"delay_ms": 250, "confidence": 0.49, "observed_ms": 255.27, "verdict": "deny", "executed": false, "reason": "None", "passed": true}
+{"delay_ms": 1200, "confidence": 0.86, "observed_ms": 1001.413, "verdict": "escalate", "executed": false, "reason": "all_replicas_unreachable: HTTPConnec", "passed": true}
+{"delay_ms": 1200, "confidence": 0.85, "observed_ms": 1002.562, "verdict": "escalate", "executed": false, "reason": "all_replicas_unreachable: HTTPConnec", "passed": true}
+{"delay_ms": 1200, "confidence": 0.49, "observed_ms": 1001.791, "verdict": "escalate", "executed": false, "reason": "all_replicas_unreachable: HTTPConnec", "passed": true}

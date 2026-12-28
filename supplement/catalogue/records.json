@@ -81,10 +81,10 @@
   },
   {
     "identifier": "AR-09",
-    "statement": "The policy shall escalate a life-safety reintegration even under a valid approval.",
+    "statement": "If AR-08 passes, allow normal and high-rated assets and escalate life-safety cases.",
     "source": "O",
-    "acceptance_criterion": "After valid approval, escalate life-safety reintegration without executing the proposal.",
-    "authority_tier": "Advisory even after valid approval.",
+    "acceptance_criterion": "After AR-08 verifies approval for the incident and asset, allow normal and high-rated reintegration. Escalate life-safety reintegration without execution.",
+    "authority_tier": "Advisory for all three ratings. Valid approval suffices for normal and high-rated assets. Life-safety requests still escalate.",
     "deadline_class": "Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. For exact execution AR-18 assumes timely links, a correct site engine and at most f faulty validators. AR-19 requires safety only at f+1.",
     "deadline_miss_response": "Count a response beyond the class budget as late. If no committed verdict arrives within the 15 s wait, escalate without execution (AR-22). The signer verifies the request and dispatch verifies the verdict (AR-17). Both use the same expiry at T = 20 s from the authorization request. Dispatch refuses expired requests."
@@ -221,7 +221,7 @@
   },
   {
     "identifier": "AR-22",
-    "statement": "The signer shall escalate without execution if the engine or ledger fails to answer within its timeout.",
+    "statement": "The signer shall escalate without execution on engine timeout (1 s) or commitment timeout (15 s).",
     "source": "M2",
     "acceptance_criterion": "When engine attempts time out or a committed ledger answer fails to arrive within the wait, escalate without signing or executing the proposal.",
     "authority_tier": "No independent tier. The underlying action retains its tier.",

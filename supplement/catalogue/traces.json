@@ -178,21 +178,22 @@
   },
   "AR-09": {
     "checks": "P, F",
-    "proposal_cases": "C12",
+    "proposal_cases": "C04, C08, C12",
     "finding": "Supported",
-    "observations": "C12 escalated approved reintegration of load 671 without execution. Across five four-validator configurations (healthy or one wrong-allow, wrong-deny, silent or slow validator), approved life-safety requests escalated 5/5. Approved normal controls executed 5/5.",
-    "scope_or_next_check": "Each case used a fresh approval. These ten probes supplement the standard matrix.",
+    "observations": "C04 and C08 allowed approved normal and high-rated reintegration. C12 escalated approved life-safety reintegration. Across five four-validator configurations, normal and high-rated requests with approval executed 10/10 and life-safety requests with approval escalated 5/5. AR-08 denied 15/15 without approval.",
+    "scope_or_next_check": "C04 and C08 retain their AR-08 labels and also exercise AR-09. The 30 local probes cover no fault or one wrong-allow, wrong-deny, silent or slow validator. The earlier ten probes in reintegration.csv cover normal and life-safety assets separately.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L28",
       "policy": "https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego",
-      "faults": "https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100",
       "cases": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/conformance-final.json",
       "proposal_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87",
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "class_budgets": "https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316",
       "reintegration.csv": "reintegration.csv",
       "tests.log": "tests.log",
-      "probes.py": "probes.py"
+      "probes.py": "probes.py",
+      "ar09-checks.jsonl": "ar09-checks.jsonl",
+      "ar09_checks.py": "ar09_checks.py"
     }
   },
   "AR-25": {

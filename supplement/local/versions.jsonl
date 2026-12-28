@@ -1,0 +1,4 @@
+{"mode": "matching", "verdict": "allow", "executed": true, "reason": null, "submission": [{"accepted": true, "code": 0, "log": null}], "passed": true}
+{"mode": "mismatch", "verdict": "escalate", "executed": false, "reason": "no_ledger_quorum", "submission": [{"accepted": false, "code": 11, "log": "policy version differs from the validators'"}], "passed": true}
+{"mode": "missing", "verdict": "escalate", "executed": false, "reason": "policy_version_missing", "submission": [], "passed": true}
+{"mode": "restored", "verdict": "allow", "executed": true, "reason": null, "submission": [{"accepted": true, "code": 0, "log": null}], "passed": true}

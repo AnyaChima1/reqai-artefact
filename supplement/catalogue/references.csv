@@ -106,7 +106,6 @@ AR-08,workload,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/eva
 AR-08,class_budgets,https://github.com/AnyaChima1/reqai-artefact/blob/main/sites/reqai-substation.toml#L279-L316
 AR-09,statement,../../docs/reqai-authority-requirements.md#L28
 AR-09,policy,https://github.com/AnyaChima1/reqai-artefact/blob/main/governance/reqai/reqai.rego
-AR-09,faults,https://github.com/AnyaChima1/reqai-artefact/blob/main/verify.py#L69-L100
 AR-09,cases,https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/conformance-final.json
 AR-09,proposal_test,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87
 AR-09,expected,https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json
@@ -114,6 +113,8 @@ AR-09,class_budgets,https://github.com/AnyaChima1/reqai-artefact/blob/main/sites
 AR-09,reintegration.csv,reintegration.csv
 AR-09,tests.log,tests.log
 AR-09,probes.py,probes.py
+AR-09,ar09-checks.jsonl,ar09-checks.jsonl
+AR-09,ar09_checks.py,ar09_checks.py
 AR-25,statement,../../docs/reqai-authority-requirements.md#L34
 AR-25,test_capability_before_approval_or_ledger,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L333
 AR-25,test_dispatch_reads_the_ledger_itself,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L350
