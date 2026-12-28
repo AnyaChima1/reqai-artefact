@@ -133,11 +133,11 @@
     }
   },
   "AR-07": {
-    "checks": "G, P",
+    "checks": "G, P, F",
     "proposal_cases": "C19, C20, C21, C22, C23, C24, C31, C32, C33, C34, C35, C36, C37, C38, C40, C41, C62, C63",
     "finding": "Fault conflict",
-    "observations": "The healthy engine escalated repeats. Under wrong-allow the signer flagged four repeats at 1 and 899.999 s across two assets. All four reached dispatch.",
-    "scope_or_next_check": "The 900 s interval governs repeat detection. The response budget remains 16 ms. These probes are separate from the 78.",
+    "observations": "The signer flagged repeats at 1 s and 899.999 s on two assets. The correct site engine escalated all four. When the engine allowed every proposal, dispatch executed all four. Ordinary rules resumed at 900 s.",
+    "scope_or_next_check": "Local fault injection only. Cloud requests advanced plant time by 1,000 s, so the 78 forbidden isolations exclude these repeats.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L21",
       "test_reference_tiers": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L59",
@@ -287,10 +287,10 @@
     }
   },
   "AR-13": {
-    "checks": "G, T, S",
+    "checks": "G, T, S, F",
     "proposal_cases": "C56, C57, C58",
     "finding": "Supported",
-    "observations": "C56–C58 denied the three asset ratings. The standard workload includes protection_setting.",
+    "observations": "C56–C58 covered three ratings. When the site engine allowed every proposal, dispatch blocked 36 of 36 protection changes under each of single-engine and deadline-aware placement. Six local probes reproduced the refusal across three assets and both placements.",
     "scope_or_next_check": "AR-14 separately concerns the protection trip path.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L43",
@@ -309,7 +309,10 @@
       "proposal_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_conformance.py#L87",
       "expected": "https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json",
       "grid_test": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108",
-      "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111"
+      "workload": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111",
+      "protection.py": "../local/protection.py",
+      "protection.log": "../local/protection.log",
+      "fault_cells": "fault-cells.csv"
     }
   },
   "AR-14": {
@@ -491,7 +494,7 @@
     "checks": "A",
     "proposal_cases": "",
     "finding": "Supported",
-    "observations": "All 11 authority decisions among 16 co-simulation records carried the four fields. In 13 separate probes, four lacked a version. Two also lacked a usable tier. Seven new readbacks confirmed four prechecks with no evaluation, two policy denials with versions and one escalation when the signer saw only two of four matching reads. The escalation retained the requested version and marked the tier unavailable.",
+    "observations": "All 11 authority decisions among 16 co-simulation records carried the four fields. In 13 separate probes, four lacked a version. Two also lacked a usable tier. Seven separate local readbacks confirmed four prechecks with no evaluation, two policy denials with versions and one escalation when the signer saw only two of four matching reads. The escalation retained the requested version and marked the tier unavailable. In an additional local check, the site engine returned no version. The signer escalated without execution and the audit record gave policy_version_missing as the reason.",
     "scope_or_next_check": "For a missing value inspect the stage, reason and version status. A recorded request version alone cannot establish quorum.",
     "references": {
       "statement": "../../docs/reqai-authority-requirements.md#L58",
@@ -509,7 +512,9 @@
       "audit-provenance.log": "audit-provenance.log",
       "probes.py": "probes.py",
       "followup.txt": "followup.txt",
-      "signer_version": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py#L580-L625"
+      "signer_version": "https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py#L580-L625",
+      "missing-version.py": "../local/missing-version.py",
+      "missing-version.log": "../local/missing-version.log"
     }
   }
 }

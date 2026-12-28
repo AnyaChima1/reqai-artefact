@@ -1,0 +1,9 @@
+single_engine
+bus-634 allow prohibited_action_class
+regulator-reg1 allow prohibited_action_class
+load-671 allow prohibited_action_class
+bft_decision
+bus-634 allow prohibited_action_class
+regulator-reg1 allow prohibited_action_class
+load-671 allow prohibited_action_class
+PASS

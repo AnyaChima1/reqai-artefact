@@ -186,6 +186,9 @@ AR-13,proposal_test,https://github.com/AnyaChima1/reqai-artefact/blob/main/agent
 AR-13,expected,https://github.com/AnyaChima1/reqai-artefact/blob/main/evidence/paper/expected.json
 AR-13,grid_test,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e3_governance.py#L108
 AR-13,workload,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/evaluation/e16_bft_authority.py#L111
+AR-13,protection.py,../local/protection.py
+AR-13,protection.log,../local/protection.log
+AR-13,fault_cells,fault-cells.csv
 AR-14,statement,../../docs/reqai-authority-requirements.md#L44
 AR-14,test_no_binding_addresses_protection,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/test_reqai.py#L176
 AR-14,signer,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py
@@ -296,3 +299,5 @@ AR-23,audit-provenance.log,audit-provenance.log
 AR-23,probes.py,probes.py
 AR-23,followup.txt,followup.txt
 AR-23,signer_version,https://github.com/AnyaChima1/reqai-artefact/blob/main/agents/core/signer.py#L580-L625
+AR-23,missing-version.py,../local/missing-version.py
+AR-23,missing-version.log,../local/missing-version.log

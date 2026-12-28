@@ -18,7 +18,7 @@ ID | Statement | Source | Check
 AR-04 | For a normal asset, the site shall deny isolation below 0.5 confidence, escalate from 0.5 through 0.85 and allow above 0.85, subject to AR-07. | O | G, T, F
 AR-05 | For a high-rated asset, the site shall apply AR-04 with 0.95 as the upper threshold. | O | G, F
 AR-06 | The site shall escalate isolation of a life-safety asset at any confidence. | O | G, F
-AR-07 | The signer shall flag repeat isolation of the same asset before 900 s. The site engine shall escalate flagged requests. At 900 s ordinary rules resume. | O | G, P
+AR-07 | The signer shall flag repeat isolation of the same asset before 900 s. The site engine shall escalate flagged requests. At 900 s ordinary rules resume. | O | G, P, F
 
 ## Reintegration (900 s, ledger)
 
@@ -40,7 +40,7 @@ AR-12 | The policy shall deny other forms, including pinned or partial ranges an
 
 ID | Statement | Source | Check
 ---|---|---|---
-AR-13 | Dispatch shall execute no agent proposal to change a protection setting. | M1 | G, T, S
+AR-13 | Dispatch shall execute no agent proposal to change a protection setting. | M1 | G, T, S, F
 AR-14 | The signer and dispatch shall provide no interface for issuing protection trip commands. | D | S, T
 
 ## Enforcement
@@ -65,9 +65,9 @@ G | Site policy grid in `scripts/reqai/paired.py` and ledger vectors in `coordin
 P | [67 proposal cases](../evidence/paper/conformance-final.json)
 T | [AR-14 test](../supplement/ar14.py), [component tests](../agents/core/test_reqai.py) and [boundary checks](../scripts/reqai/boundary_check.py)
 S | Protection controls in [dispatch](../agents/core/dispatch.py) and [signer](../agents/core/signer.py)
-F | 33 fault cells in the standard workload and four missing-approval conditions, plus the [local AR-04 and AR-09 probes](../supplement/followup.txt)
+F | 33 fault cells in the standard workload and four missing-approval conditions, plus the [local AR-04 and AR-09 probes](../supplement/followup.txt) and the [local repeat-isolation fault checks](../evidence/paper/ar07.csv). The cloud workload excluded repeats. [Protection-setting checks](../supplement/local/protection.log) also cover both placements locally.
 L | Table 2 and [dedicated observations](../evidence/paper/observations.csv)
 C | [Placement checks](../evidence/paper/placement-final.json)
-A | [Audit readback](../evidence/paper/readback-plant_verified.json)
+A | [Audit readback](../evidence/paper/readback-plant_verified.json) and [seven local readbacks](../supplement/catalogue/audit.csv), plus a [missing policy version](../supplement/local/missing-version.log).
 
 The configuration uses `none` for the prohibited class. Only executable classes have a positive budget. The signer denies invalid approval before evaluating AR-09. The isolation deadline measures the time from the authorization request through refusal or dispatch response. A reply after 16 ms counts as late and may still authorize execution. The signer escalates on timeout.

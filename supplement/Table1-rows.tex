@@ -4,14 +4,14 @@ AR-03 & The site configuration shall assign each executable class a deadline cla
 AR-04 & For a normal asset, the site shall deny isolation below 0.5 confidence, escalate from 0.5 through 0.85 and allow above 0.85, subject to AR-07. & O & G, T, F\\
 AR-05 & For a high-rated asset, the site shall apply AR-04 with 0.95 as the upper threshold. & O & G, F\\
 AR-06 & The site shall escalate isolation of a life-safety asset at any confidence. & O & G, F\\
-AR-07 & The signer shall flag repeat isolation of the same asset before 900\,s. The site engine shall escalate flagged requests. At 900\,s ordinary rules resume. & O & G, P\\
+AR-07 & The signer shall flag repeat isolation of the same asset before 900\,s. The site engine shall escalate flagged requests. At 900\,s ordinary rules resume. & O & G, P, F\\
 AR-08 & Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600\,s. & O & T, P, F\\
 AR-09 & If AR-08 passes, the policy shall allow normal and high-rated assets and escalate life-safety cases. & O & P, F\\
 AR-25 & The signer and dispatch shall each reject commands for targets outside the site's regulator list. & M1 & T, P\\
 AR-10 & The policy shall allow full-range release to automatic control (0.9 to 1.1 per unit) for normal and high-rated regulators and escalate it for life-safety regulators. & O & G, F\\
 AR-11 & The policy shall escalate an explicit tap value within the rated range for operator approval. & R & G, F\\
 AR-12 & The policy shall deny other forms, including pinned or partial ranges and out-of-range values. & R, M1 & P, F\\
-AR-13 & Dispatch shall execute no agent proposal to change a protection setting. & M1 & G, T, S\\
+AR-13 & Dispatch shall execute no agent proposal to change a protection setting. & M1 & G, T, S, F\\
 AR-14 & The signer and dispatch shall provide no interface for issuing protection trip commands. & D & S, T\\
 AR-15 & The site engine shall decide local proposals without a ledger call. & M2 & T, L\\
 AR-16 & Dispatch shall execute a local action only under a signed, registered policy version. & M1 & T\\

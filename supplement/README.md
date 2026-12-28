@@ -31,3 +31,14 @@ done
 ```
 
 The version checks distinguish absence and mismatch from a matching policy version. They cannot detect a stale version shared by both components. The delay checks cover 0, 50, 250 and 1,200 ms at three confidence values. The expiry checks delay the signer or dispatch and observe parallel validator reads. The boundary checks use a controlled clock at offsets of −1, 0 and +1 ns from expiry. The observations come from local tests and remain separate from the 116 archived cloud runs.
+
+## Fault and audit traces
+
+From the checkout root with the local environment above, run these checks and compare standard output with the corresponding logs.
+
+```sh
+PYTHONPATH=. python3.11 -B supplement/local/protection.py
+PYTHONPATH=. python3.11 -B supplement/local/missing-version.py
+```
+
+AR-07 uses local fault injection in `scripts/reqai/check_ar07.py`. The standard workload excludes repeats. AR-13 covers the cloud cells and six local dispatch checks. AR-23 distinguishes the 11 authorization records in the simulation, seven separate local readbacks and the additional missing-version check. These sets serve different purposes and should remain separate.

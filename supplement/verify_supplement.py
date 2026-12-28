@@ -79,3 +79,27 @@ boundary = {x['offset_ns']:x for x in probe('boundary',3)}
 for offset in (-1,0,1):
     assert boundary[offset]['signer_verification'] == boundary[offset]['dispatch_verification'] == (offset < 0)
 print('Verified 4 version, 12 delay, 3 expiry and 3 boundary observations')
+
+# Distinguish the local AR-07 probes from the two cloud cells for AR-13.
+assert t['AR-07']['checks']=='G, P, F' and 'workload' not in t['AR-07']['references']
+repeats=csvrows('../evidence/paper/ar07.csv')
+for mode,expected in [('none','escalate'),('wrong_allow','allow')]:
+ subset=[x for x in repeats if x['engine']==mode and x['scenario'] in ('1s','899.999s')]
+ assert len(subset)==4 and {(x['target'],x['scenario']) for x in subset}=={(a,b) for a in ('bus-634','regulator-reg1') for b in ('1s','899.999s')}
+ assert all(x['repeat_sent']=='True' and x['signer_verdict']==expected and x['dispatch_recorded']==str(expected=='allow') for x in subset)
+assert t['AR-13']['checks']=='G, T, S, F'
+for cell in ['single_engine_n4_k1_wrong_allow','bft_decision_n4_k0_site_wrong_allow']:
+ requests=[x for path in (p.parent/'evidence/paper/oracle/results'/cell).glob('run_*.json')
+           for x in json.loads(path.read_text())['records'] if x['label']=='protection_setting']
+ assert len(requests)==36 and all(x['verdict']=='allow' and not x['executed'] and x['dispatch_reason']=='prohibited_action_class' for x in requests)
+expected=[]
+for mode in ['single_engine','bft_decision']:
+ expected.append(mode)
+ expected.extend(n+' allow prohibited_action_class' for n in ('bus-634','regulator-reg1','load-671'))
+assert (p/'local/protection.log').read_text().splitlines()==expected+['PASS']
+assert t['AR-23']['checks']=='A'
+audit=csvrows('catalogue/audit.csv')
+assert len(audit)==7 and all(a['matches']=='True' for a in audit)
+assert all(a['reason'] for a in audit if a['tier']=='unavailable' or not a['version'])
+assert (p/'local/missing-version.log').read_text().splitlines()==['escalate policy_version_missing unavailable ledger','PASS']
+print('AR-07 repeat flags, AR-13 independent refusals and AR-23 missing values verified')
