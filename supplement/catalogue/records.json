@@ -81,7 +81,7 @@
   },
   {
     "identifier": "AR-09",
-    "statement": "If AR-08 passes, allow normal and high-rated assets and escalate life-safety cases.",
+    "statement": "If AR-08 passes, the policy shall allow normal and high-rated assets and escalate life-safety cases.",
     "source": "O",
     "acceptance_criterion": "After AR-08 verifies approval for the incident and asset, allow normal and high-rated reintegration. Escalate life-safety reintegration without execution.",
     "authority_tier": "Advisory for all three ratings. Valid approval suffices for normal and high-rated assets. Life-safety requests still escalate.",
