@@ -54,7 +54,11 @@ for r in R:
   counts['no explicit timeout durations outside response']+= not re.search(r'\b(?:1|15)\s*s\b',views[2])
  def fmt(ks):return ', '.join(codes[k] for k in ks) or ('None' if classes else 'N/A')
  response='No separate timeout'
- if classes:response='Escalation remains, timeout values lost' if n==22 else ('Late execution and engine timeout distinction lost' if classes==['I'] else 'Commit wait, escalation and expiry details lost')
+ if n==22:
+  timeouts=set(re.findall(r'\b(1|15)\s*s\b',views[2]))
+  assert 'escalate' in views[2] and timeouts=={'1','15'}, 'Check AR-22 after response omission'
+  response='Escalation and both timeout values remain'
+ elif classes:response=('Late execution and engine timeout distinction lost' if classes==['I'] else 'Commit wait, escalation and expiry details lost')
  matrix.append(dict(ID=i,scope=status,deadline=fmt(classes),deadline_numbers_after_D_omission=fmt(retained(views[0])),deadline_numbers_after_all_three_omitted=fmt(retained(views[3])),fault_context_review=notes[n],response_omission=response,checks=t['checks'],proposal_cases=t['proposal_cases'],observations=t['observations'],limits=t['scope_or_next_check'],**r))
 assert counts['Timed']==16 and counts['D remaining full']==7 and counts['D remaining partial']==1 and counts['D remaining none']==8
 assert counts['all omitted, any numeric deadline remaining']==1
