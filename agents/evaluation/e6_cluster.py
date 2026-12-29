@@ -82,7 +82,7 @@ def writer_keys(out: Path) -> dict:
     audit for E6, and site replay's full dev key set (keys/e2, made as
     scripts/dev_ledger_keys.py makes it) for E2 on node 0, which registers
     policy versions and writes audit like a local E1 run. Without the e2
-    set, E2 WAN failed on dsn-core-r11 (no policy writer key)."""
+    set, E2 WAN failed (no policy writer key)."""
     from agents.core import ledger
     from scripts.dev_ledger_keys import build
     keys = out / "keys"
@@ -364,7 +364,7 @@ def equivocation_phase(c: Cluster, n: int, f: int, res: dict) -> None:
             eq["equivocators"].append({"validator_index": v, "address": addr, "dup_host": j})
         # each duplicate replays the chain from height 0 before it can sign at
         # the live height; a fixed wait was too short once the chain was long
-        # (n = 4 on dsn-core-r12: the duplicate reached height 608 while the
+        # (n = 4: the duplicate reached height 608 while the
         # window ran at 746 to 861, so it never equivocated). Wait for every
         # duplicate to come within 2 heights of node 0, then open the window.
         t_dup = time.time()

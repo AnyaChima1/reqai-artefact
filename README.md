@@ -2,6 +2,12 @@
 
 Replication package for the paper. It contains the policy, the site configuration, the enforcement code, the tests, the experiment records and a results checker.
 
+## Scope of the package
+
+The REQAI experiments use the shared DAAISA substation simulator, signer, dispatch service and policy engine. They measure authorization from a request to refusal, escalation or a dispatch response. A separate study uses the same infrastructure to evaluate the return of isolated equipment to service. Table 2 reports only the REQAI authorization experiments.
+
+Use the REQAI site configuration and the E16 records below. The archived inputs and shared registry retain their original build identifiers for reproducibility. The [audit example](docs/recovery-audit.md) shows how the simulator links a reintegration outcome to the authority decision for AR-23.
+
 ## Check the results
 
 Run these commands from the repository root with Python 3.11. The five checks use the standard library and need no cloud credentials.

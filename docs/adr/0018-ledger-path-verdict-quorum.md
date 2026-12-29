@@ -21,8 +21,8 @@ The first design evaluated the policy inside the ledger app
 ProcessProposal. Building that ledger app requires Docker and the Go module
 proxy (`coordination/cometbft_daaisa/build.sh`); the host that built and
 tested WS18 has neither, and the existing build
-(`build/cometbft-0.38.12-daaisa-linux-arm64`) must stay the one the DSN
-results were measured on.
+(`build/cometbft-0.38.12-daaisa-linux-arm64`) must remain available to reproduce
+earlier measurements.
 
 ## Decision
 

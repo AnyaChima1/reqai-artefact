@@ -239,7 +239,7 @@ def start_validators(procs: Procs, net: dict, allowlist: Path, faults: dict[int,
 def start_opa(procs: Procs, name: str, policy: Path, tokens_json: str, work: Path) -> str:
     d = work / f"pol-{name}"
     d.mkdir(parents=True, exist_ok=True)
-    # the module id OPA reports is its path; keep the DSN id policy.rego
+    # OPA reports the module path. Keep the existing ID policy.rego
     shutil.copy(policy, d / "policy.rego")
     port = free_port()
     procs.start(f"opa-{name}", [opa_bin(), "run", "--server", "--addr", f"127.0.0.1:{port}",

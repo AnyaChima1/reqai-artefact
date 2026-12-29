@@ -60,7 +60,7 @@ other module publishes on an actuation topic or drives the GOOSE actuator.
   versions with the watcher's last verified state and the in-memory
   accepted set, and fails closed when that state is older than
   `governance.policy_watch_max_age_s` (ADR 0017, round 5 addendum).
-  Note (2026-10-26, dsn-core-r12): a stale or unread state is now read
+  Note: a stale or unread state is now read
   once on the caller's thread first, and the decision fails closed only
   if that read fails; the watcher and the other background threads run
   off the isolated core, and the signer serves decision requests at
@@ -71,9 +71,9 @@ other module publishes on an actuation topic or drives the GOOSE actuator.
   tier, the repeat flag, the policy, the target, the approval, or reuse an
   envelope.
 - Signer state across restarts: spent approval ids are written durably
-  before an envelope is signed (dsn-core-r8), so a restart does not make a
+  before an envelope is signed, so a restart does not make a
   spent token usable again. The repeat-guard history and the plant-time
-  watermark survive a restart within the same plant run (dsn-core-r9): the
+  watermark survive a restart within the same plant run: the
   launcher passes a run id (`--run-id`; the Kubernetes operator uses the
   site name, the co-sim launchers the run folder), and a background thread
   snapshots both every `governance.state_snapshot_s` (default 0.1 s), so no
@@ -96,7 +96,7 @@ other module publishes on an actuation topic or drives the GOOSE actuator.
   block across restarts. The reset gives a forging caller nothing it lacks:
   dating forward already skips the guard, which exists to stop a flapping
   detector, not a compromised agent.
-- Round 3 (code review 2026-10-25, tag dsn-core-r10):
+- Round 3 (code review 2026-10-25):
   - The signer changes its state (plant-time watermark, repeat-guard
     history, last isolation time) only after a request is signed. A refused
     request, such as a reintegration with a bad token, a deny, or an
@@ -220,12 +220,12 @@ other module publishes on an actuation topic or drives the GOOSE actuator.
   - The recovery commit point holds a per-node lock with a timeout instead
     of one global lock across the signer and dispatch round trip
     (finding 11; agents/healing/reintegration_commit.py).
-- Amendment 2026-10-28 (after dsn-core-r15, untagged): the dispatcher race
-  is closed. On r15 the signer's check that a restoration postdates the
+- Amendment 2026-10-28: the dispatcher race
+  is closed. Previously the signer's check that a restoration postdates the
   node's last isolation applied only when it signed, so a restoration
   signed just before a new isolation still executed after that isolation
   if it reached dispatch within `authority.max_envelope_age_s` (reproduced
-  by a test; stated as a limitation in the DSN 2027 paper). Dispatch now
+  by a test). Dispatch now
   records, per actuation target (the binding's `target_key`, since several
   node ids can drive one switch; a failing mapping refuses the
   reintegration), the signing time of the last isolation that reached its

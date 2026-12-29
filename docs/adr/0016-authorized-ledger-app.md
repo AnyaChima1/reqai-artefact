@@ -8,7 +8,7 @@ review of this ADR's own code (key squatting, whole-keyspace scopes,
 envelope malleability, reader trust, an unpinned build): see "Amendment:
 identity-bound scopes" below. Amended 2026-10-26 twice: quorum and
 verified reads (round-4 review), and readers verify against a pinned chain
-id (post-r10 security review, in dsn-core-r11 and later). The consensus engine and
+id. The consensus engine and
 version (CometBFT v0.38.12, ADR 0009) and ADR 0015's evidence fixes are
 unchanged.
 

@@ -231,7 +231,7 @@ def test_scripted_operator_refused_for_deployment_site(tmp_path):
 
 
 def test_dispatch_follows_signer_key_rotation(site, tmp_path):
-    """dsn-core-r1 (E14 finding): after a signer restart with a new key,
+    """After a signer restart with a new key,
     dispatch reloads the published key instead of rejecting forever."""
     from agents.core.dispatch import DispatchCore, RecordingBinding
     from agents.core.signer import Signer
@@ -257,7 +257,7 @@ def test_dispatch_follows_signer_key_rotation(site, tmp_path):
 
 
 def test_rotation_requires_certificate_from_pinned_identity(site, tmp_path):
-    """Security review of dsn-core-r1: with a signer identity, dispatch
+    """With a signer identity, dispatch
     accepts a rotated key only if the pinned identity certified it; a key
     file swapped by someone else (even validly self-certified) is refused."""
     import json as _json
@@ -320,7 +320,7 @@ def test_rotation_rejects_replayed_older_certificate_and_honours_explicit_identi
 
 
 def test_start_key_must_be_certified_or_owner_only(site, tmp_path):
-    """Security review of dsn-core-r3: an attacker-written key file present
+    """An attacker-written key file present
     when dispatch starts must not be trusted."""
     import json as _json
     import os
@@ -385,7 +385,7 @@ def test_spent_token_stays_spent_across_signer_restart(site, tmp_path):
 
 
 def test_guard_state_survives_signer_restart_within_a_plant_run(site, tmp_path):
-    """ADR 0010 residual closed in dsn-core-r9: the repeat-guard history and
+    """The repeat-guard history and
     the plant-time watermark were in memory, so a restarted signer treated a
     repeated isolation as a first one and accepted a backdated plant time."""
     import os
@@ -1142,7 +1142,7 @@ def test_malformed_replies_never_read_as_success():
 
 
 def test_dispatch_race_restoration_signed_before_isolation_is_refused(auth, site):
-    """The dispatcher race (open on dsn-core-r15, closed by dispatch check 9):
+    """The dispatcher race (closed by dispatch check 9):
     a restoration the signer authorized before a later isolation reached the
     dispatcher after that isolation had executed and reopened the actuator.
     Now the dispatcher refuses it, says so to the signer, and the node stays

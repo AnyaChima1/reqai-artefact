@@ -214,7 +214,7 @@ def build_envelope(*, decision_id: str, node_id: str, action: str, verdict: str,
                    policy_version: str | None, manifest_hash: str, approval_id: str | None,
                    plant_time_s: float | None, extra: dict | None = None) -> dict:
     """extra: WS18 fields (placement, command) for sites with a
-    [reqai] section; DSN envelopes carry none of them."""
+    [reqai] section; envelopes from sites without [reqai] carry none of them."""
     env = {
         "v": 2,
         "decision_id": decision_id,

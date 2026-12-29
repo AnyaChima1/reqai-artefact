@@ -144,8 +144,8 @@ natively, `coordination/cometbft_daaisa/build.sh`).
 - The threat confidence is the agent's claim, as on the local path. The
   slow classes' rules do not read it.
 - The ledger binary changes (new files under
-  `coordination/cometbft_daaisa`), so the DSN results stay on the binary
-  built at `dsn-core-r15` and E16 rows are reportable only on the WS18
+  `coordination/cometbft_daaisa`), so earlier runs retain their original
+  binary. E16 rows are reportable only on the WS18
   freeze tag (`EXPERIMENT_REPORTING_TAGS` in
   `agents/evaluation/registry.py`). The ledger application's behaviour for
   a chain without a decision configuration is unchanged

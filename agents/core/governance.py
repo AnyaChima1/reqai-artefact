@@ -581,7 +581,7 @@ class PolicyStateWatcher:
     if that read fails too does it give `policy_state_stale` /
     `policy_state_unverified` / the read's reason. The freshness bound
     holds either way; a stalled watcher thread costs one synchronous read
-    instead of an escalation (E1 on dsn-core-r11: on a loaded 2-core host
+    instead of an escalation (on a loaded 2-core host
     the thread missed the 0.5 s bound and decisions escalated). The OPA response
     for an unchanged module set is the same bytes, so a poll whose body was
     seen before reuses the earlier result without parsing (the thread holds

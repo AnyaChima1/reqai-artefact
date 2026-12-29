@@ -16,7 +16,7 @@ it, and nothing else differs between plants:
                      once, here, on verify.sustained_verify and the node's
                      verification detector from the manifest
                      (verify.verification_score_fn). Adapters do not
-                     override it (agents/core/test_plant.py checks this).
+                     override it.
   confirm_effect()   an independent readback of an actuation's effect,
                      returning confirmed, not_confirmed or unavailable. One
                      per adapter. "unavailable" is recorded as unconfirmed,
@@ -368,7 +368,7 @@ class Plant:
         # Evidence keys that name one of the event's own fields are kept under
         # evidence_<key>: a bench readback carries its own "reason", and
         # passing it beside reason= raised TypeError when an open incident was
-        # resumed on the [HIL institution removed] bench (2026-10-26, dsn-core-r12).
+        # resumed on the [HIL institution removed] bench.
         own = {"stage", "node_id", "incident", "action", "status", "reason", "plant"}
         payload = {(f"evidence_{k}" if k in own else k): v for k, v in {**conf.evidence, **fields}.items()}
         events.emit(conf.stage(), node_id=conf.node_id, incident=incident, action=conf.action, status=conf.status,

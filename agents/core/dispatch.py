@@ -31,7 +31,7 @@ An envelope is executed only if every check passes, in this order:
      seen before
   9. a reintegration is refused (superseded_by_isolation) when an isolation
      of the same actuation target signed at or after it has reached the
-     binding (the dispatcher race, open on dsn-core-r15). The target is the
+     binding. The target is the
      binding's `target_key(node_id)` when it has one (several node ids can
      drive one switch), else the node id; a mapping that fails refuses the
      reintegration (target_unknown). An isolation records its signing time
@@ -153,7 +153,7 @@ class DispatchCore:
         # WS18 (sites with a [reqai] section): declared action classes, the
         # placement each must carry, and for a class enforced on the ledger
         # dispatch's own read of the committed verdict from 2f+1 validators
-        # (agents/core/decisions.py, ADR 0019). DSN sites: ACTIONS, no check.
+        # (agents/core/decisions.py, ADR 0019). Other sites use ACTIONS.
         self.actions = authority.actions_for(manifest)
         self.reqai = reqai.enabled(manifest)
         if self.reqai:
@@ -173,7 +173,7 @@ class DispatchCore:
         self._report_stop = threading.Event()
         self.report_counters = {"sent": 0, "failed": 0, "dropped": 0}
         self.public_key = public_key
-        # Key rotation (dsn-core-r1/r2): a restarted signer publishes a new
+        # Key rotation: a restarted signer publishes a new
         # session key. Rules, after three security reviews:
         #   - with a signer identity (explicit identity_pubkey_hex, else trust
         #     on first use of the certificate in the file at start), a rotated
@@ -218,7 +218,7 @@ class DispatchCore:
                 self._rotation_disabled = True           # identity configured but file not certified
             elif not _owner_only_writable(pubkey_path):
                 self._rotation_disabled = True           # no identity and a replaceable file: no rotation
-        # Security review of dsn-core-r3: the key loaded at start-up must meet
+        # The key loaded at start-up must meet
         # the same bar as a rotated one, or nothing is trusted (fail closed).
         self.untrusted_reason = None
         if pubkey_path:

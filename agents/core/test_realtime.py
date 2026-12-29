@@ -1,6 +1,6 @@
 """Background threads leave the reflex's real-time pin (agents/core/realtime.py).
 
-E1 on dsn-core-r11 (isolated core, back-to-back decisions): the policy-state
+E1 (isolated core, back-to-back decisions): the policy-state
 watcher inherited the reflex's SCHED_FIFO pin on the isolated core, starved,
 and every decision failed closed as policy_state_stale."""
 import os
@@ -78,7 +78,7 @@ def test_background_threads_call_to_housekeeping(monkeypatch, tmp_path, module, 
 def test_signer_serves_reports_off_the_isolated_core(monkeypatch):
     """Decision requests at SCHED_FIFO on the isolated core, outcome reports
     off it, switching per request on one connection (E1 isolated back-to-back
-    on dsn-core-r11: reports served at FIFO starved OPA on the shared core)."""
+    test: reports served at FIFO starved OPA on the shared core)."""
     import tempfile
     from pathlib import Path
 

@@ -21,7 +21,7 @@ whether anything new arrived after verification finished. The only caller
 is agents/core/plant.py's Plant.verify_evidence, which every plant adapter
 inherits (ADR 0014).
 
-Continuous verification (ADR 0014 amendment 2026-10-26). On dsn-core-r14 an
+Continuous verification (ADR 0014 amendment 2026-10-26). An
 SV injector publishing in bursts on the [HIL institution removed] bench left some windows
 with only genuine samples; three of them in a row met the count rule and
 verification came back clean while the attack was active and the reflex

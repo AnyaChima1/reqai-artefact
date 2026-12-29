@@ -1,5 +1,5 @@
 """The last time the measurement detector flagged each node, in this process
-(PLAN.md WS4; bench finding on dsn-core-r14, ADR 0014 amendment 2026-10-26).
+(PLAN.md WS4; ADR 0014 amendment 2026-10-26).
 
 The reflex loop of a runner (agents/stack.py run_stack) records every
 observation its measurement detector classifies as an anomaly, also while

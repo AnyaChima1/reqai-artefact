@@ -26,7 +26,7 @@
 # verdict fault modes of coordination/cometbft_byzantine/daaisa_decide_faults.go,
 # selected at run time by DAAISA_VERDICT_FAULT. The ledger binary holds no
 # fault code. An earlier ledger binary in build/ is kept as
-# <name>.before-adr0019 (the DSN runs used the build of their own tag).
+# <name>.before-adr0019.
 set -eu
 ARCH="${1:-arm64}"
 OS="${2:-linux}"

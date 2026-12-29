@@ -100,7 +100,7 @@ def start(home: Path, policy_file: Path, opa_port: int, rpc_port: int, log_dir: 
     if pol_dir.exists():
         shutil.rmtree(pol_dir)
     pol_dir.mkdir()
-    # the module id OPA reports is its path; keep the DSN id policies/policy.rego
+    # OPA reports the module path. Keep the existing ID policies/policy.rego
     shutil.copy(policy_file, pol_dir / "policy.rego")
     opa = subprocess.Popen(
         [opa_bin(), "run", "--server", "--addr", f"127.0.0.1:{opa_port}", "--authentication=token",

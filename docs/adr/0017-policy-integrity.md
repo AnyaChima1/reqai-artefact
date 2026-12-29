@@ -268,7 +268,7 @@ agents/core/test_policy_hub.py `test_one_byzantine_node_cannot_deny_a_version`,
 ## Round 5 addendum (2026-10-26): integrity reads off the reflex path
 
 Context. E1 on three Oracle Ampere instances after round 3: the governed
-decision p50 rose from about 6 ms (dsn-core-r9) to about 9 ms, and the
+decision p50 rose from about 6 ms to about 9 ms, and the
 share of decisions over the 16 ms budget from 0 to 3 in 1573 to between
 0.4 % and 6 %. The verdict stage went from 2.8 to 5.1 ms and the dispatch
 stage gained 0.6 ms. Each allow made the decision request and a GET
@@ -299,7 +299,7 @@ Decision.
   that state is at most `governance.policy_watch_max_age_s` old (default
   0.5 s; a stale or never-read state escalates,
   `policy_set_mismatch: policy_state_stale` or `policy_state_unverified`;
-  since dsn-core-r12 the state is first read once on the caller's thread,
+  the state is first read once on the caller's thread,
   see the amendment of 2026-10-26 below),
   and the version is accepted by an `AcceptedVersions` set
   (`policy_version_not_accepted: <reason>`), refreshed by its own thread
@@ -384,11 +384,10 @@ Tests: agents/core/test_ledger_app.py
 `test_chain_id_cache_invalidated_on_signature_error` (a reset chain
 verifies only once re-pinned).
 
-## Amendment (2026-10-26): watcher placement and the stale-state read (dsn-core-r12)
+## Amendment (2026-10-26): watcher placement and the stale-state read
 
-Context. The PLAN.md change log row "Findings on dsn-core-r11" records
-three effects of the round 5 watcher on the real-time apparatus (E1 on
-three Oracle Ampere instances, results/e1_multi/dsn-core-r11, then
+Context. Tests of the round 5 watcher showed three effects on the real-time
+apparatus (E1 on three Oracle Ampere instances, then
 prechecks on one instance and on a development isolcpus instance with
 py-spy).
 
@@ -453,8 +452,7 @@ Consequences.
 - On a host without isolcpus, or off Linux, `to_housekeeping()` leaves the
   thread where it is (macOS has no `sched_setaffinity`).
 - E1 samples record `verdict_reason`, so an escalating condition shows
-  why. The r11 E1 rows are recorded as history; E1 on dsn-core-r12 is
-  pending.
+  why.
 - Tests: agents/core/test_realtime.py (thread placement, the signer's
   per-op placement), agents/core/test_policy_integrity.py
   `test_stale_or_unread_watcher_reads_once_then_fails_closed` (replaces

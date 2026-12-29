@@ -537,7 +537,7 @@ def test_one_opa_call_per_decision_and_none_per_envelope(site, box, monkeypatch)
 def test_stale_or_unread_watcher_reads_once_then_fails_closed(site, box):
     """A watcher state older than policy_watch_max_age_s, or none at all, is
     read once on the caller's thread (the freshness bound holds, a stalled
-    watcher thread costs one read, not an escalation: E1 on dsn-core-r11).
+    watcher thread costs one read, not an escalation: E1).
     When that read fails too, both sides fail closed."""
     import requests
     from agents.core.dispatch import DispatchCore, RecordingBinding

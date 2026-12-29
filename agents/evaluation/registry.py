@@ -124,10 +124,10 @@ FREEZE_TAGS = ("dsn-core", "dsn-core-r1", "dsn-core-r2", "dsn-core-r3", "dsn-cor
                "dsn-core-r7", "dsn-core-r8", "dsn-core-r9", "dsn-core-r10", "dsn-core-r11", "dsn-core-r12", "dsn-core-r13", "dsn-core-r14", "dsn-core-r15", "reqai-core", "reqai-core-r1", "reqai-core-r2", "thesis-v1")
 # The one reporting build (PLAN.md change log). Rows from any other freeze tag
 # render as superseded or historical. Bumped with each reporting tag, in the
-# commit that declares it in the change log (dsn-core-r10 declared 2026-10-26);
+# commit that declares it in the change log.
 # DAAISA_REPORTING_TAG overrides it for one process.
 DEFAULT_REPORTING_TAG = "dsn-core-r15"
-# Experiments reported against another freeze build than the DSN one (PLAN.md
+# Experiments with their own reporting build (PLAN.md
 # WS18: E16 belongs to the REQAI paper and its build reqai-core-r2, the ADR 0019
 # build with the 15 s verdict wait; reqai-core-r1 had the 4 s wait, reqai-core
 # is the ADR 0018 build). A row of such

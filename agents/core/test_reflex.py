@@ -271,10 +271,10 @@ def test_route_follows_the_declared_placement(tmp_path):
         assert graph.route("change_protection_setting", m) == "local"
         assert graph.route("open_breaker", m) == "local"
     # a site without action classes has the local path only
-    dsn = load_manifest("replay")
-    assert {graph.route(a, dsn) for a in ("isolate_node", "reintegrate_node", "set_regulator_tap")} == {"local"}
+    replay = load_manifest("replay")
+    assert {graph.route(a, replay) for a in ("isolate_node", "reintegrate_node", "set_regulator_tap")} == {"local"}
     with pytest.raises(ValueError, match="declares no action classes"):
-        set_active_manifest(dsn)
+        set_active_manifest(replay)
         graph.build_action_graph()
 
 

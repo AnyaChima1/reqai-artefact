@@ -314,7 +314,7 @@ class AuditSink:
 
     def _ledger_loop(self) -> None:
         """Batches up to BATCH_MAX records (or what arrives within
-        BATCH_WAIT_S) into one transaction (dsn-core-r1 fix: one record per
+        BATCH_WAIT_S) into one transaction (one record per
         block bounded a single sink to about one record per second; E1, E6)."""
         while not self._stop.is_set():
             batch: list = []

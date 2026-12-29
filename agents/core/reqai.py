@@ -3,9 +3,9 @@ independent reference decision (PLAN.md WS18,
 docs/reqai-authority-requirements.md).
 
 A site opts in with a [reqai] section in its manifest
-(sites/reqai-substation.toml). Sites without one keep the two DSN actions
-and behave exactly as before: every helper here returns the DSN defaults for
-them.
+(sites/reqai-substation.toml). Sites without that section keep the default actions,
+isolation and reintegration. The helpers below preserve their local
+placement.
 
 The reference decision is a second, separate implementation of
 governance/reqai/reqai.rego in Python. E3 compares live OPA against it
@@ -31,7 +31,7 @@ from __future__ import annotations
 import json
 import math
 
-DSN_ACTIONS = ("isolate_node", "reintegrate_node")
+DEFAULT_ACTIONS = ("isolate_node", "reintegrate_node")
 PLACEMENTS = ("local", "ledger", "none")
 TIERS = ("autonomous", "advisory", "prohibited")
 DECLARED_TIERS = ("normal", "high", "life_safety")
@@ -69,7 +69,7 @@ def enabled(manifest) -> bool:
 def actions(manifest) -> tuple[str, ...]:
     """Action classes an agent may name on this site (AR-02)."""
     if not enabled(manifest):
-        return DSN_ACTIONS
+        return DEFAULT_ACTIONS
     return tuple(sorted((manifest.get("reqai.actions") or {}).keys()))
 
 
@@ -78,7 +78,7 @@ def placement(manifest, action: str) -> str:
     Derived from the declared deadline against ledger_min_deadline_ms, and
     checked against the declared placement (a mismatch is a manifest error)."""
     if not enabled(manifest):
-        return "local" if action in DSN_ACTIONS else "none"
+        return "local" if action in DEFAULT_ACTIONS else "none"
     spec = (manifest.get("reqai.actions") or {}).get(action)
     if not isinstance(spec, dict):
         return "none"

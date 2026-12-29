@@ -11,7 +11,7 @@ call this from each worker thread that serves a decision.
 Background threads (policy-state watcher, event writer, report and
 snapshot loops, accepted-version refresh) must not run there: pinned with the reflex at SCHED_FIFO
 on one core, a back-to-back reflex loop starved the policy-state watcher and
-every decision failed closed as policy_state_stale (E1 on dsn-core-r11,
+every decision failed closed as policy_state_stale (E1,
 isolated_backtoback_ledgeron, 3 of 3 instances). They start through
 background_thread(), which moves the thread to SCHED_OTHER on the
 housekeeping cores (online cores not in isolcpus) before it runs. The audit

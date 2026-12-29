@@ -101,7 +101,7 @@ def test_committed_records_are_queryable(tmp_path):
 
 @pytest.mark.skipif(not _ledger_up(), reason="local CometBFT not running")
 def test_burst_is_batched_and_fully_committed(tmp_path):
-    """dsn-core-r1: a burst of 300 decisions from one sink is committed in
+    """A burst of 300 decisions from one sink is committed in
     batches, every record queryable by reconciliation (E1 backlog finding)."""
     site = load_manifest("replay")
     sink = AuditSink(site, ledger_rpc=LEDGER, dead_letter_path=tmp_path / "dl.jsonl")

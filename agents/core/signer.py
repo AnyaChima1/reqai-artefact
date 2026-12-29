@@ -796,8 +796,8 @@ def serve(signer: Signer, socket_path: str, ready: threading.Event | None = None
         # core; outcome reports and state lookups (OFF_PATH_OPS) on the
         # housekeeping cores at SCHED_OTHER. Served at FIFO, dispatch's report
         # stream kept the core busy while an authorize waited on OPA, which
-        # shares that core at SCHED_OTHER: E1 isolated back-to-back on
-        # dsn-core-r11 stalled the signer for 4 s at a time.
+        # shares that core at SCHED_OTHER: back-to-back requests in E1
+        # stalled the signer for 4 s at a time.
         from agents.core.realtime import pin_sched_fifo, to_housekeeping
         realtime = False
 
