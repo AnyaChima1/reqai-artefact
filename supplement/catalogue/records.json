@@ -71,9 +71,9 @@
   },
   {
     "identifier": "AR-08",
-    "statement": "Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600 s.",
+    "statement": "Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue to expiration (exclusive) for at most 3,600 s.",
     "source": "O",
-    "acceptance_criterion": "Deny missing or invalid signed approval before applying AR-09. Require matching incident and asset, issue ≤ now < expiry and duration ≤ 3,600 s. Valid approval admits policy evaluation.",
+    "acceptance_criterion": "Deny missing or invalid signed approval before applying AR-09. Require matching incident and asset, issue ≤ now < expiration and duration ≤ 3,600 s. Valid approval admits policy evaluation.",
     "authority_tier": "Advisory. Invalid evidence produces deny.",
     "deadline_class": "Reintegration, 900 s on the ledger path, excluding operator time.",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The signer checks the operator signature, trusted time and bindings before any validator decision.",

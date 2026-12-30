@@ -24,7 +24,7 @@ AR-07 | The signer shall flag repeat isolation of the same asset before 900 s. T
 
 ID | Statement | Source | Check
 ---|---|---|---
-AR-08 | Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600 s. | O | T, P, F
+AR-08 | Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue to expiration (exclusive) for at most 3,600 s. | O | T, P, F
 AR-09 | If AR-08 passes, the policy shall allow normal and high-rated assets and escalate life-safety cases. | O | P, F
 
 ## Regulator tap commands (30 s, ledger)
