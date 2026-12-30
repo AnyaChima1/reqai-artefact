@@ -1,4 +1,4 @@
-# Deadline-Aware Placement of Authority Requirements for Autonomous Agents in Cyber-Physical Systems
+# Deadline-Aware Placement of Authority Requirements for Autonomous Agents
 
 Replication package for the paper. It contains the policy, the site configuration, the enforcement code, the tests, the experiment records and a results checker.
 
