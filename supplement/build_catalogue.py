@@ -152,6 +152,7 @@ records['AR-17']['acceptance_criterion']+=' With four validators refuse two and 
 
 for key,t in trace.items():
  t['references']['statement']='../../docs/reqai-authority-requirements.md#L'+str(lines[key])
+records['AR-04']['deadline_miss_response']=late.replace('authorise', 'authorize')
 trace['AR-09']['proposal_cases']='C04, C08, C12'
 trace['AR-09']['references'].pop('workload',None)
 records['AR-10']['acceptance_criterion']+=' For a life-safety regulator, escalate a full-range release.'

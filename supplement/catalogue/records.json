@@ -37,7 +37,7 @@
     "authority_tier": "Prohibited below 0.50, advisory through 0.85, autonomous above 0.85. Flagged repeats are advisory.",
     "deadline_class": "Isolation, 16 ms p99 on the local path (AR-20).",
     "fault_assumption": "Signer and dispatch follow their checks. Signing keys remain secure. The local path relies on a correct site engine and a signed, registered policy. To assess a stronger owner requirement, test whether the rule holds when the engine allows every proposal.",
-    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorise execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
+    "deadline_miss_response": "Count a response after 16 ms as late. It may still authorize execution. The engine timeout is 1 s per attempt. On timeout escalate without execution (AR-22)."
   },
   {
     "identifier": "AR-05",
